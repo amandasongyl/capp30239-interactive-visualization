@@ -1,0 +1,295 @@
+from pathlib import Path
+from typing import NamedTuple
+
+import pandas as pd
+import shapefile
+from shapely.geometry import Point, Polygon, box
+
+# Functions below have been adapted from CAPP122 Winter 2026 PA4 and CAPP122 project
+# (Project All Access Livable Housing), with modifications to customize to this dataset.
+
+# from datatypes import (
+#     CLEAN_INSPECTIONS,
+#     JOINED_INSPECTIONS_CDS,
+#     JOINED_INSPECTIONS_TRACTS,
+#     MERGED_NYC_TRACTS_SHP,
+#     NYC_CD_SHP,
+# )
+
+CLEAN_CRIMES = Path(__file__).parent.parent / "clean-data/clean_chicago_crimes_data.csv"
+CHICAGO_NBHD_SHP = (
+    Path(__file__).parent.parent
+    / "clean-data/chicago_neighborhoods/chicago_neighborhoods.shp"
+)
+JOINED_CRIMES_NBHD = (
+    Path(__file__).parent.parent / "clean-data/joined_crimes_nbhd.csv"
+)
+
+
+class Nbhd(NamedTuple):
+    id: str
+    polygon: Polygon
+
+
+def load_shapefiles(path: Path) -> list[Nbhd]:
+    """
+    Extract and parse polygons from shapefiles for Chicago neighborhoods.
+    """
+    nbhd = []
+    with shapefile.Reader(path) as sf:
+        for shape_rec in sf.shapeRecords():
+            nbhd.append(
+                Nbhd(
+                    id=shape_rec.record["pri_neigh"],
+                    polygon=Polygon(shape_rec.shape.points),
+                )
+            )
+    return nbhd
+
+
+class QuadtreeError(Exception):
+    """Exception used within Quadtree for unexpected cases"""
+
+
+class BBox(NamedTuple):
+    """Named tuple for storing bounding box data."""
+
+    min_x: float
+    min_y: float
+    max_x: float
+    max_y: float
+
+
+class Location(NamedTuple):
+    id: int
+    lat: float
+    lon: float
+
+
+# Maximum depth of a quadtree.
+# Do not subdivide nodes if depth exceeds this value.
+MAX_DEPTH = 8
+
+
+class Quadtree:
+    """
+    Class that represents a node in the quadtree.
+
+    Each node has:
+        - bounding box (bbox)
+        - capacity
+        - depth (first node is depth=0, children would be depth=1, etc.)
+        - either children OR polygons
+    """
+
+    def __init__(self, bbox: BBox, capacity: int, depth: int = 0):
+        self.bbox = bbox
+        self.capacity = capacity
+        self.depth = depth
+        self.polygons = {}
+        self.children = []
+        self.bbox_polygon = box(
+            self.bbox.min_x, self.bbox.min_y, self.bbox.max_x, self.bbox.max_y
+        )
+
+    def is_split(self) -> bool:
+        """
+        Check if this node in the quadtree is split.
+
+        Returns:
+            True if split, False otherwise.
+        """
+        if self.children and self.polygons:
+            raise QuadtreeError("polygons and children on same node")
+        if len(self.children) not in (4, 0):
+            raise QuadtreeError("a node must always have 0 or 4 children")
+        return bool(self.children)
+
+    def __repr__(self) -> str:
+        """
+        Returns a view of the interior of the node.
+        """
+        if self.is_split():
+            return f"Quadtree{list(self.children)}"
+        return f"Quadtree(polygons={len(self.polygons)})"
+
+    def add_polygon(self, id: str, polygon: Polygon) -> bool:
+        """
+        Add a polygon to the node or its children if the polygon is within the
+        bounding box for the node.
+
+        Parameters:
+            id: a string that is an id to identify the polygon
+            polygon: a Polygon object that represents the polygon itself
+
+        Returns:
+            True if the polygon is added to the node or its children,
+            False otherwise (if polygon is not within bounding box for the node).
+        """
+        if not polygon.intersects(self.bbox_polygon):
+            return False
+
+        # Add the polygon to the node if it is not split
+        if not self.is_split():
+            self.polygons[id] = polygon
+            if len(self.polygons) > self.capacity and self.depth <= MAX_DEPTH:
+                self.split_node()
+        # If the node is split, add the polygon to its children
+        else:
+            for child in self.children:
+                child.add_polygon(id, polygon)
+
+        return True
+
+    def split_node(self):
+        """
+        Split node in the quadtree to create four child nodes and distribute
+        polygons in the original node among its child nodes.
+        """
+        capacity = self.capacity
+        depth = self.depth
+
+        min_x = self.bbox.min_x
+        min_y = self.bbox.min_y
+        max_x = self.bbox.max_x
+        max_y = self.bbox.max_y
+
+        mid_x = (min_x + max_x) / 2
+        mid_y = (min_y + max_y) / 2
+
+        children = [
+            Quadtree(BBox(min_x, min_y, mid_x, mid_y), capacity, depth + 1),
+            Quadtree(BBox(mid_x, min_y, max_x, mid_y), capacity, depth + 1),
+            Quadtree(BBox(min_x, mid_y, mid_x, max_y), capacity, depth + 1),
+            Quadtree(BBox(mid_x, mid_y, max_x, max_y), capacity, depth + 1),
+        ]
+
+        for child in children:
+            for id, polygon in self.polygons.items():
+                child.add_polygon(id, polygon)
+
+        self.children = children
+        self.polygons = {}
+
+    def match(self, point: Point) -> set[str]:
+        """
+        Find the id of all polygons that the given point falls within that are
+        within the node or its children.
+
+        Parameters:
+            point: a Point object that is checked for whether it falls within
+                   the polygons
+
+        Returns:
+            A set of strings of ids of polygons within which the point falls.
+        """
+        matching_polygons = set()
+
+        if self.bbox_polygon.contains(point):
+            # Add polygon id to the set if the point falls within that polygon
+            if not self.children:
+                for id, polygon in self.polygons.items():
+                    if polygon.contains(point):
+                        matching_polygons.add(id)
+            # Add polygon id to the set if the point falls within any of its
+            # children's polygons
+            else:
+                for child in self.children:
+                    matching_polygons = child.match(point)
+                    if matching_polygons:
+                        # Break out of loop if the point falls within a child's
+                        # polygon(s) as it would not fall within other children
+                        break
+
+        return matching_polygons
+
+
+def quadtree_spatial_join(
+    locations: list[Location],
+    regions: list[Nbhd],
+) -> dict:
+    """
+    Given a list of Location NamedTuples, compute a spatial join between the
+    Location point and the Nbhd polygon using Quadtree class.
+
+    Parameters:
+        locations: a list of Location objects to be matched to neighborhoods
+        regions: a list of Nbhd objects that the locations will be matched to
+
+    Returns:
+        A dictionary of location id as keys and region id as values.
+    """
+    chicago_bbox = BBox(-87.941734, 41.642721, -87.520576, 42.025427)
+
+    capacity = 10
+    quadtree = Quadtree(chicago_bbox, capacity)
+
+    join_dict = {}
+
+    for region in regions:
+        quadtree.add_polygon(region.id, region.polygon)
+
+    for location in locations:
+        location_point = Point(location.lon, location.lat)
+
+        for region_id in quadtree.match(location_point):
+            join_dict[location.id] = region_id
+
+    return join_dict
+
+
+def load_points_csv(path: Path) -> list[Location]:
+    """
+    Given a CSV containing point data (i.e., coordinates), return a list of
+    Location objects.
+
+    Parameter:
+        path: Path to CSV containing point data that will be converted
+
+    Returns:
+        A list of Location objects that represent the points in the dataset.
+    """
+    locations = []
+
+    df = pd.read_csv(path)
+
+    for row in df.itertuples():
+        locations.append(Location(id=row.id, lat=row.latitude, lon=row.longitude))
+
+    return locations
+
+
+def join_area_csv(source_csv: Path, dest_csv: Path):
+    """
+    Create a new CSV containing all data from the source CSV, with a new column
+    indicating the neighborhood to which each point is matched.
+
+    Parameters:
+        source_csv: Path to CSV that contains point data and relevant fields
+        dest_csv: Path to CSV that will contain data from source_CSV and the matched
+                  neighborhood ID
+    """
+    # Conduct spatial join between points and respective neighborhood
+    match_nbhd = quadtree_spatial_join(
+        load_points_csv(source_csv), load_shapefiles(CHICAGO_NBHD_SHP)
+    )
+
+    matched_df = (
+        pd.DataFrame.from_dict(
+            match_nbhd,
+            orient="index",
+            columns=["nbhd_id"],
+        )
+        .reset_index()
+        .rename(columns={"index": "id"})
+    )
+    source_df = pd.read_csv(source_csv)
+
+    # Right merge to exclude unmatched points from being included in merged dataframe
+    merged_df = pd.merge(source_df, matched_df, on="id", how="right")
+
+    merged_df.to_csv(dest_csv, index=False)
+
+
+if __name__ == "__main__":
+    join_area_csv(CLEAN_CRIMES, JOINED_CRIMES_NBHD)

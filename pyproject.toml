@@ -5,8 +5,18 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "altair>=6.3.0",
     "geopandas>=1.2.0",
     "numpy>=2.5.4",
     "pandas>=3.1.1",
+    "pathlib>=1.0.1",
+    "pyshp>=3.1.6",
     "ruff>=0.17.4",
+    "shapely>=2.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "pip>=26.3",
 ]
