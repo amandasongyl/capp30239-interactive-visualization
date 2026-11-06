@@ -11,6 +11,20 @@ RAW_CRIMES = Path(__file__).parent.parent / "raw-data/chicago_crimes_2001_202611
 CLEAN_CRIMES = Path(__file__).parent.parent / "clean-data/clean_chicago_crimes_data.csv"
 IUCR = Path(__file__).parent.parent / "raw-data/chicago_pd_iucr_codes.csv"
 
+FBI_CODE_MAPPING = {
+    # Violent Crime
+    "01A": "Violent",
+    "02": "Violent",
+    "03": "Violent",
+    "04A": "Violent",
+    "04B": "Violent",
+    # Property Crime
+    "05": "Property",
+    "06": "Property",
+    "07": "Property",
+    "09": "Property",
+}
+
 
 def process_crime_data():
     """
@@ -48,6 +62,9 @@ def process_crime_data():
     # Drop date column (only require year) and arrest column (filtered for 
     # Arrest = True when downloading dataset)
     df = df.drop(columns=["arrest", "date"])
+
+    # Map crime to crime category (Violent, Property, Others)
+    df["category"] = df["fbi_code"].map(FBI_CODE_MAPPING).fillna("Others")
 
     return df
 
