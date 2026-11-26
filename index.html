@@ -94,45 +94,27 @@
             .append("g")
                 .attr("transform", `translate(${margin.left},${margin.top})`);
 
-        // Group data by year
-        // const groupYear = d3.rollup(
-        //     data,
-        //     v => Object.fromEntries(v.map(d => [d.category, d.count])),
-        //     d => d.year
-        // );
-
-        // const wideData = Array.from(groupedByYear, ([year, counts]) => ({
-        //     year,
-        //     ...counts
-        // }));
-
-        const years = Array.from(new Set(data.map(d => d.year))); // Array.from(new Set(data.map(d => d.year))).sort((a, b) => a - b);
+        const years = Array.from(new Set(data.map(d => +d.year)));
         const categories = Array.from(new Set(data.map(d => d.category)));
 
-        // const stack = d3.stack()
-        //     .keys(uniqueCategories)
-        //     .value((d, key) => d[key] || 0);
-
-        // const stackedSeries = stack(wideData);
-
-        const rolledUp = d3.rollup(
+        const rolled = d3.rollup(
             data,
             v => d3.sum(v, d => d.count),
-            d => d.year,
+            d => +d.year,
             d => d.category
-            );
+        );
 
-            const stackInput = years.map(year => {
+        // Convert rolled data into a wide-format array, and compute stacks
+        const stackInput = years.map(year => {
             const row = { year };
             categories.forEach(cat => {
-                row[cat] = rolledUp.get(year)?.get(cat) || 0;
+                row[cat] = rolled.get(year)?.get(cat) || 0;
             });
             return row;
-            });
+        });
+        const stackedData = d3.stack().keys(categories)(stackInput);
 
-            const stackedData = d3.stack().keys(categories)(stackInput);
-
-        // Create scales
+        // Scales
         const x = d3.scaleBand()
             .domain(years)
             .range([0, width])
@@ -145,14 +127,15 @@
             .nice()
             .range([height, 0]);
 
-        // Color scheme -- TO BE CHANGED
+        // Color scheme
         const color = d3.scaleOrdinal()
             .domain(categories)
-            .range(d3.schemeTableau10);
+            .range(["#686F7A", "#fdb81e", "#005899"]);
 
-        // Create x-axis
+        // X-axis
         const xAxis = d3.axisBottom(x)
-            .tickValues(d3.range(2001, 2026, 5).map(String));
+            .tickValues(d3.range(2001, 2026, 5))
+            .tickFormat(d3.format("d"));
 
         svg.append("g")
             .attr("class", "x-axis")
@@ -171,11 +154,10 @@
             .style("font-family", "Gadugi")
             .text("Year");
 
-        // Create y-axis    
+        // Y-axis    
         svg.append("g")
             .attr("class", "y-axis")
             .call(d3.axisLeft(y).ticks(10).tickFormat(d => `${d / 1000}k`))
-                // .attr("color", "#7f2704")
                 .style("font-family", "Gadugi")
             
         svg.append("text")
@@ -183,50 +165,60 @@
             .attr("transform", "rotate(-90)")
             .attr("x", -height / 2)
             .attr("y", -40)
-            // .attr("fill", "#7f2704")
             .style("text-anchor", "middle")
             .style("font-size", "12px")
             .style("font-weight", "bold")
             .style("font-family", "Gadugi")
             .text("Count of crime incidents");
         
-        // Create chart title
+        // Chart title
         svg.append("text")
             .attr("class", "chart-title")
             .attr("x", -margin.left)
             .attr("y", -30)
-            // .attr("text-anchor", "start")
             .style("font-size", "16px")
             .style("font-weight", "bold")
             .style("font-family", "Gadugi")
             .text("Count of Crime Incidents (2001-2025)");
 
-        // Draw stacked bars
-        svg.append("g")
-            .selectAll("g")
-            .data(stackedData)
-            .join("g")
-            .attr("fill", d => color(d.key))
-            .selectAll("rect")
-            .data(d => d)
-            .join("rect")
-            .attr("x", d => x(d.data.year))
-            .attr("y", d => y(d[1]))
-            .attr("height", d => y(d[0]) - y(d[1]))
-            .attr("width", x.bandwidth());
+        // Fixed position for text of counts from hover
+        const countText = svg.append("text")
+            .attr("x", width)
+            .attr("y", -30)  // Aligned with title
+            .attr("text-anchor", "end")
+            .style("font-size", "13px")
+            .style("font-family", "Gadugi")
+            .style("opacity", 0);
 
-        svg.selectAll(".layer")
+        // Draw stacked bars
+        const layers = svg.selectAll(".layer")
             .data(stackedData)
             .join("g")
             .attr("class", "layer")
             .attr("fill", d => color(d.key))
-            .selectAll("rect")
+        
+        const bars = layers.selectAll("rect")
             .data(d => d)
             .join("rect")
             .attr("x", d => x(d.data.year))
-            .attr("y", d => y(d[1]))
+            .attr("y", d => y(d[1]))  // Position of the top of the bar
             .attr("height", d => y(d[0]) - y(d[1]))
-            .attr("width", x.bandwidth());
+            .attr("width", x.bandwidth())
+            .on("mouseover", function (event, d) {
+                const category = d3.select(this.parentNode).datum().key;  // Get category from parent layer's key
+                const categoryCount = d[1] - d[0];
+                const total = d3.sum(categories, c => d.data[c]);
+                const format = d3.format(",");
+
+                d3.select(this).attr("stroke", "black").attr("stroke-width", 0.8);
+                countText
+                    .text(`${d.data.year} | Total: ${format(total)} | ${category}: ${format(categoryCount)}`)
+                    .style("opacity", 1);
+            })
+            .on("mouseout", function () {
+                d3.select(this).attr("stroke", null);
+                countText.style("opacity", 0);
+            });
 
         // Legend
         const legend = svg.append("g")
@@ -243,10 +235,11 @@
             .text("Category");
 
         const legendItems = legend.selectAll(".legend-item")
-            .data(categories)
+            .data([...categories].reverse())  // Reorder legend to be in the same order of the stacks
             .join("g")
             .attr("class", "legend-item")
-            .attr("transform", (d, i) => `translate(0, ${22 + i * 20})`);
+            .attr("transform", (d, i) => `translate(0, ${22 + i * 20})`)
+            .style("cursor", "pointer");
 
         legendItems.append("rect")
             .attr("width", 12)
@@ -259,6 +252,23 @@
             .style("font-size", "12px")
             .style("font-family", "Gadugi")
             .text(d => d);
+
+        // Legend click to focus on a specific category
+        let selectedCategory = null;
+        const DIM_OPACITY = 0.4;
+
+        legendItems.on("click", function (event, d) {
+            // Reset clicked category to null if it is already selected
+            selectedCategory = (selectedCategory === d) ? null : d;
+
+            // Dim non-selected stacks -- none dimmed if no category selected
+            layers.transition().duration(300)
+                .style("opacity", layer => (selectedCategory === null || layer.key === selectedCategory) ? 1 : DIM_OPACITY);
+
+            // Dim non-selected legend entries -- none dimmed if no category selected
+            legendItems.transition().duration(300)
+                .style("opacity", legend => (selectedCategory === null || legend === selectedCategory) ? 1 : DIM_OPACITY);
+        });
         
       </script>
     </section>
@@ -326,7 +336,7 @@
                     .append("g")
                         .attr("transform", `translate(${margin.left},${margin.top})`);
 
-                // Fixed position for text of counts
+                // Fixed position for text of counts from hover
                 const countText = svg.append("text")
                     .attr("x", width)
                     .attr("y", -16)  // Aligned with title
