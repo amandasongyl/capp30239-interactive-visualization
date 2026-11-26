@@ -26,8 +26,15 @@ FBI_CODE_SUMMARY = (
     Path(__file__).parent.parent / "clean-data/crimes_summary/summary_fbi_code.csv"
 )
 
-def summarize_classifications(group, dest_csv):
+CHOROPLETH_SUMMARY = (
+    Path(__file__).parent.parent / "clean-data/crimes_summary/summary_choropleth.json"
+)
+# NOTE: PUT JSON LOCATION WHERE NEEDED FOR INTERACTIVE MAP 
+
+
+def summarize_classifications(group, file_type, dest_path):
     """
+    xxx
     """
     df = pd.read_csv(JOINED_CRIMES_NBHD)
 
@@ -36,7 +43,10 @@ def summarize_classifications(group, dest_csv):
     if not SUMMARY_DIR.exists():
         SUMMARY_DIR.mkdir()
 
-    summary_df.to_csv(dest_csv, index=False)
+    if file_type == "csv":
+        summary_df.to_csv(dest_path, index=False)
+    else:
+        summary_df.to_json(dest_path, orient="records")
 
 
 # def create_summary(year_start, all_years, group, source_csv, dest_csv):
@@ -190,8 +200,9 @@ def summarize_classifications(group, dest_csv):
 
 
 if __name__ == "__main__":
-    summarize_classifications(["year", "category"], CLASSIFICATIONS_SUMMARY)
-    summarize_classifications(["year", "category", "fbi_code"], FBI_CODE_SUMMARY)
+    summarize_classifications(["year", "category"], "csv", CLASSIFICATIONS_SUMMARY)
+    summarize_classifications(["year", "category", "fbi_code"], "csv", FBI_CODE_SUMMARY)
+    summarize_classifications(["year", "primary_type", "secondary_type", "domestic", "nbhd_id"], "json", CHOROPLETH_SUMMARY)
     # create_summary(2023, True, "inspection_year", CLEAN_INSPECTIONS, YEARLY_SUMMARY)
     # create_summary(
     #     2023, True, "inspection_quarter", CLEAN_INSPECTIONS, QUARTERLY_SUMMARY

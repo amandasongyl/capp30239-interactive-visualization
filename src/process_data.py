@@ -10,6 +10,10 @@ import pandas as pd
 RAW_CRIMES = Path(__file__).parent.parent / "raw-data/chicago_crimes_2001_20261106.csv"
 CLEAN_CRIMES = Path(__file__).parent.parent / "clean-data/clean_chicago_crimes_data.csv"
 IUCR = Path(__file__).parent.parent / "raw-data/chicago_pd_iucr_codes.csv"
+CHICAGO_NBHD_SHP = Path(__file__).parent.parent / "clean-data/chicago_neighborhoods/chicago_neighborhoods.shp"
+
+CHICAGO_NBHD_GEOJSON = Path(__file__).parent.parent / "clean-data/chicago_neighborhoods.geojson"
+# NOTE: PUT GEOJSON LOCATION WHERE NEEDED FOR INTERACTIVE MAP 
 
 FBI_CODE_MAPPING = {
     # Violent Crime
@@ -136,5 +140,14 @@ def merge_crimes_iucr():
     merged_df.to_csv(CLEAN_CRIMES, index=False)
 
 
+def convert_shp_geojson():
+    """
+    xxx
+    """
+    gdf = gpd.read_file(CHICAGO_NBHD_SHP).to_crs(epsg=4326)
+    gdf.to_file(CHICAGO_NBHD_GEOJSON, driver="GeoJSON")
+
+
 if __name__ == "__main__":
-    merge_crimes_iucr()
+    # merge_crimes_iucr()
+    convert_shp_geojson()
