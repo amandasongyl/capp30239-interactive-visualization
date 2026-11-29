@@ -68,40 +68,11 @@ def process_crime_data():
     df = df.drop(columns=["arrest", "date"])
 
     # Map crime to crime category (Violent, Property, Others)
-    df["category"] = df["fbi_code"].map(FBI_CODE_MAPPING).fillna("Others")
+    df["category"] = df["fbi_code"].map(FBI_CODE_MAPPING).fillna("Other")
 
     return df
 
     ### Count nulls in iucr???
-
-
-    # # Create new columns to map cuisine type to whether it is Asian (1 for Asian,
-    # # 0 for non-Asian), and to the specific cuisine group
-    # df["asian_cuisine"] = df["cuisine"].isin(ASIAN_CUISINE_MAPPING).astype(int)
-    # df["cuisine_group"] = df["cuisine"].map(CUISINE_GROUP_MAPPING)
-
-    # # Fill missing values for violation code and violation description (only
-    # # entries in the VIOLATION CODE column are considered to be violations given
-    # # discrepancies in the dataset)
-    # df = df.fillna({"violation_code": "No violation", "violation_desc": "No violation"})
-
-    # # Replace "Not Applicable" to "Non-Food Safety Related" in critical_flag
-    # # column for clearer explanation
-    # df.loc[df["critical_flag"] == "Not Applicable", "critical_flag"] = (
-    #     "Non-Food Safety Related"
-    # )
-
-    # # Update violation code 09A mistakenly classified as "Critical" to be
-    # # classified as "Not Critical"
-    # df.loc[df["violation_code"] == "09A", "critical_flag"] = "Not Critical"
-
-    # # Create new columns to map critical violations to their respective critical
-    # # violation areas and group names; non-critical violations are indicated as
-    # # "0" and "Not applicable" respectively
-    # df["critical_area"] = np.where(
-    #     df["critical_flag"] == "Critical", df["violation_code"].str[1], "0"
-    # )
-    # df["critical_area_name"] = df["critical_area"].map(CRITICAL_VIOLATION_MAPPING)
 
 
 def process_iucr_data():

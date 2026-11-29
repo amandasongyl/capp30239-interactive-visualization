@@ -1,5 +1,9 @@
+<!doctype html>
 <html>
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crime in the Windy City</title>
     <link href="www/main.css" rel="stylesheet" />
     <script src="www/js/d3.v7.js"></script>
 
@@ -14,23 +18,36 @@
 
     <div class="narrative">
       <p>
-        Crime in Chicago is said to have generally decreased over the years,
-        placing it outside of the top 10 major US cities for crime rates per
-        capita. However, it often leads the rankings of the total (raw) number
-        of annual homicides. Part of this is due to its large population, yet,
-        when compared to New York City (NYC), it has consistently recorded
-        significantly higher numbers of homicides and shootings despite NYC
-        having a population that is around three times larger.
+        Chicago's crime trends are complex. While crime has generally declined over the past two decades, the city continues to record a high number of homicides and frequently ranks among the highest in total annual homicides among cities in the US. Its population size contributes to its crime count, but Chicago has also recorded substantially more homicides and shootings than New York City, despite NYC having a population that is around three times larger.
       </p>
       <p>
-        Through this project, I seek to provide a better understanding of how
-        long-term crime trends have changed in Chicago and how the counts of
-        various crime types have differed across neighborhoods over the years.
+        How has crime in Chicago evolved over time? How do crime trends and their distribution vary across crime types and neighborhoods?
       </p>
     </div>
 
-    <section>
+    <!-- <nav>
+      <h2 id="nav-title">Contents</h2>
+      <ol>
+        <li><a href="#overall-crime">Overall crime incidents by crime classification</a></li>
+        <li><a href="#violent-crime">Violent crime incidents by crime type</a></li>
+        <li><a href="#interactive-map">Interactive map of crime incidents</a></li>
+      </ol>
+    </nav> -->
+
+    <section id="overall-crime">
       <h2>Count of crime incidents by crime classification over the years</h2>
+
+      <div class="narrative">
+        <p>
+            Using CLEARMAP classifications, crime incidents are grouped into three broad categories: Violent, Property, and Other.        
+        </p>
+        <p>
+            Violent crimes include homicide, sexual assault, robbery, aggravated assault, and aggravated battery. Property crimes include burglary, larceny/theft, motor vehicle theft, and arson. All remaining crime classifications are grouped under Other.        
+        </p>
+        <p>
+            Violent crimes account for the smallest share of total incidents but have the greatest severity. Property crimes make up a larger share of incidents, although Other crimes still account for the largest share.
+        </p>
+      </div>
 
       <div class="scrolly" id="scrolly1">
         <div class="scrolly-chart">
@@ -67,8 +84,8 @@
             <div class="story-narrative">
               <p><strong> Explore the trends: </strong></p>
               <p>
-                You may click a category in the legend to focus on it and hover
-                over the stacks for counts by year.
+                You may click a category in the legend to focus on it, and hover
+                over the stacks to view counts by year.
               </p>
             </div>
           </div>
@@ -79,7 +96,7 @@
         const data = await d3.csv(
           "clean-data/crimes_summary/summary_classifications.csv",
         );
-        const margin = { top: 50, bottom: 40, left: 60, right: 90 };
+        const margin = { top: 50, bottom: 50, left: 60, right: 90 };
         const width = 800 - margin.left - margin.right;
         const height = 400 - margin.top - margin.bottom;
 
@@ -93,7 +110,7 @@
           .append("g")
           .attr("transform", `translate(${margin.left},${margin.top})`);
 
-        const years = Array.from(new Set(data.map((d) => +d.year)));
+        const years = Array.from(new Set(data.map((d) => +d.year))).sort((a, b) => a - b);
         const categories = Array.from(new Set(data.map((d) => d.category)));
 
         const rolled = d3.rollup(
@@ -147,7 +164,7 @@
           .append("text")
           .attr("class", "axis-title")
           .attr("x", width / 2)
-          .attr("y", 360)
+          .attr("y", height + 40)
           .attr("fill", "black")
           .style("text-anchor", "middle")
           .style("font-size", "12px")
@@ -325,7 +342,6 @@
           2: () => {
             setFocus("Violent");
             setExplore(false);
-            setFocus("Violent");
           }, // Focus on Violent crimes
           3: () => {
             setFocus("Property");
@@ -353,10 +369,16 @@
       </script>
     </section>
 
-    <section>
+    <section id="violent-crime">
       <h2>
         Count of violent crime incidents by violent crime type over the years
       </h2>
+
+      <div class="narrative">
+        <p>
+            While violent crime has generally declined over the past two decades, this overall trend masks differences across individual crime types. Observing the individual violent crime components reveals how their trajectories differ over time.        
+        </p>
+      </div>
 
       <div class="scrolly" id="scrolly2">
         <div class="scrolly-chart">
@@ -388,7 +410,7 @@
           <div class="story" data-story="1">
             <div class="story-narrative">
               <p>
-                The count of total violent crime incidents has steadily
+                The count of <strong>total violent crime incidents</strong> has steadily
                 decreased over the past 25 years, with a slight uptick
                 post-Covid after 2021.
               </p>
@@ -397,45 +419,21 @@
           <div class="story" data-story="2">
             <div class="story-narrative">
               <p>
-                Aggravated assault (04A) follows a similar trend to overall
-                violent crime incidents, since a significant proportion of
-                violent crime incidents is made up of this category.
+                <strong>Aggravated battery</strong> broadly mirrors the overall trend in violent crime, as it makes up a substantial share of violent crime incidents. Its decline over the years contributes significantly to the long-term reduction in violent crime.
               </p>
             </div>
           </div>
           <div class="story" data-story="3">
             <div class="story-narrative">
               <p>
-                Aggravated battery (04B) also follows a similar trend to overall
-                violent crime incidents, since a significant proportion of
-                violent crime incidents is made up of this category.
+                <strong>Aggravated assault</strong> also follows a similar downward trend, reinforcing the broader decline in violent crime over the past two decades as it also accounts for a substantial share of violent crime incidents.
               </p>
             </div>
           </div>
           <div class="story" data-story="4">
             <div class="story-narrative">
               <p>
-                Robbery (03) generally has a decreasing long-term trend, with
-                slightly more fluctuations in short-term trends over the years.
-              </p>
-            </div>
-          </div>
-          <div class="story" data-story="5">
-            <div class="story-narrative">
-              <p>
-                Sexual assault (02) has a decreasing long-term trend, with
-                generally minimal uptick in cases post-Covid.
-              </p>
-            </div>
-          </div>
-          <div class="story" data-story="6">
-            <div class="story-narrative">
-              <p>
-                Homicides (01A) seem to have the least overall improvement
-                relative to 2001. While cases saw a significant reduction from
-                2001 until around 2010 and remained stagnant until around 2015,
-                there were significant fluctuations in the years following,
-                before finally seeing a downward trend after 2022.
+                Unlike other violent crime categories, <strong>homicide</strong> has followed a more uneven trajectory over the past two decades. Homicide counts declined substantially in the early 2000s and were rather stable through the mid-2010s, before fluctuating considerably and rising sharply around 2020. Counts have declined since 2022, but its long-term trend remains relatively volatile.
               </p>
             </div>
           </div>
@@ -444,8 +442,7 @@
             <div class="story-narrative">
               <p><strong> Explore the trends: </strong></p>
               <p>
-                You may click on a button above the chart to explore each
-                violent crime type and hover over the line for counts by year.
+                You may click the buttons above the chart to explore each violent crime type, and hover over the line to view counts by year.
               </p>
             </div>
           </div>
@@ -455,7 +452,7 @@
       <script type="module">
         // Load data
         const data = await d3.csv(
-          "../clean-data/crimes_summary/summary_fbi_code.csv",
+          "clean-data/crimes_summary/summary_fbi_code.csv",
         );
 
         function violentCrimeType(data, crimeType) {
@@ -665,21 +662,13 @@
           },
           2: () => {
             setExplore(false);
-            showChart("04A");
+            showChart("04B");
           },
           3: () => {
             setExplore(false);
-            showChart("04B");
+            showChart("04A");
           },
           4: () => {
-            setExplore(false);
-            showChart("03");
-          },
-          5: () => {
-            setExplore(false);
-            showChart("02");
-          },
-          6: () => {
             setExplore(false);
             showChart("01A");
           },
@@ -706,39 +695,40 @@
       </script>
     </section>
 
-    <section>
-      <h2>Distribution of number of crimes across geographic areas</h2>
+    <section id="interactive-map">
+      <h2>Distribution of crimes across geographic areas</h2>
 
-      <!-- <div id="map-goes-here"></div>
-        <div id="info">placeholder</div>
-        <div id="controls">
-            <button id="zoom-fit">Fit All Points</button>
-            <button id="zoom-us">Fit US</button>
-        </div>
-        <script src="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.js"></script> -->
+      <div class="narrative">
+        <p>
+            While overall crime counts provide an overview of how crime has evolved over time, they do not reveal the distribution of crime across Chicago's neighborhoods. Crime patterns may vary substantially across geographic areas, with some neighborhoods experiencing relatively higher numbers and specific types of incidents compared to others.
+        </p>
+        <p>
+            Toggle filters in the map to observe how crime incidents are distributed across Chicago, and how these patterns vary by crime type and year.
+        </p>
+      </div>
 
       <div id="controls">
-        <label
-          >Year: <strong id="year-label">2025</strong>
-          <input type="range" id="year" />
+        <label>
+          Year: <strong id="year-label">2025</strong>
+          <input type="range" id="year"/>
         </label>
-        <label
-          >Primary type
+        <label>
+          Primary type
           <select id="primary"></select>
         </label>
-        <label
-          >Secondary type
+        <label>
+          Secondary type
           <select id="secondary"></select>
         </label>
-        <label
-          >Domestic
+        <label>
+          Domestic
           <select id="domestic">
             <option value="">All</option>
             <option value="true">True</option>
             <option value="false">False</option>
           </select>
         </label>
-        <button id="zoom-fit">Fit Chicago area</button>
+        <button id="zoom-fit">Reset map zoom</button>
       </div>
 
       <div id="info">Hover over a neighborhood</div>
@@ -759,9 +749,9 @@
 
       <script src="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.js"></script>
       <script>
-        const GEOJSON_URL = "chicago_neighborhoods.geojson";
-        const SUMMARY_URL = "summary_choropleth.json";
-        const GEO_KEY = "pri_neigh"; // geojson property matching nbhd_id
+        const NBHD_GEOJSON = "chicago_neighborhoods.geojson";
+        const SUMMARY_JSON = "summary_choropleth.json";
+        const GEO_KEY = "pri_neigh";  // Neighborhood key in geojson that matches nbhd_id
         const DEFAULTS = { year: 2025, primary: "Homicide" };
 
         const style = {
@@ -769,18 +759,16 @@
           sources: {
             "raster-tiles": {
               type: "raster",
-              // MapLibre does not support Stadia's {r} retina token; use plain .png
-              // USE VECTOR???
               tiles: [
                 "https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}@2x.png",
               ],
               tileSize: 256,
               attribution:
-                '&copy; <a href="https://stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/about" target="_blank">OpenStreetMap</a> contributors',
+                '&copy; <a href="https://stadiamaps.com/attribution/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
             },
           },
           layers: [
-            { id: "simple-tiles", type: "raster", source: "raster-tiles" },
+            { id: "simple-tiles", type: "raster", source: "raster-tiles", minzoom: 0, maxzoom: 22 },
           ],
         };
 
@@ -792,8 +780,8 @@
         });
         map.addControl(new maplibregl.NavigationControl(), "top-left");
 
-        const NO_DATA = "lightgray";
-        const color = (t) => d3.interpolateBlues(0.15 + 0.85 * t); // t in [0,1]
+        const NO_DATA = "#d9d9d9";
+        const color = (t) => d3.interpolateBlues(0.15 + 0.85 * t); // Remap colors to distinguish the lightest colors from missing values
 
         let geo, rows;
         const el = {
@@ -805,6 +793,7 @@
           info: document.getElementById("info"),
         };
 
+        // Fill select dropdown with options
         function fillSelect(select, values, selected, allLabel) {
           select.innerHTML = "";
           if (allLabel) select.add(new Option(allLabel, ""));
@@ -812,7 +801,7 @@
           select.value = values.includes(selected) ? selected : "";
         }
 
-        // Secondary options depend on the chosen primary type
+        // Update secondary dropdown options based on the chosen primary type
         function updateSecondaryOptions() {
           const opts = [
             ...new Set(
@@ -824,7 +813,7 @@
           fillSelect(el.secondary, opts, el.secondary.value, "All");
         }
 
-        // Equivalent of the pandas filter + groupby("nbhd_id").sum
+        // Filter based on dropdown values and sum counts by neighborhood
         function aggregate() {
           const year = +el.year.value;
           const p = el.primary.value;
@@ -833,20 +822,21 @@
           const counts = new Map();
           for (const r of rows) {
             if (r.year !== year || r.primary_type !== p) continue;
-            if (s && r.secondary_type !== s) continue;
-            if (d && String(r.domestic).toLowerCase() !== d) continue;
-            counts.set(r.nbhd_id, (counts.get(r.nbhd_id) || 0) + r.count);
+            if (s && r.secondary_type !== s) continue;  // Filter only if a secondary type is selected
+            if (d && String(r.domestic).toLowerCase() !== d) continue;  // Filter only if domestic is selected
+            counts.set(r.nbhd_id, (counts.get(r.nbhd_id) || 0) + r.count);  // Add count to neighborhood's running total
           }
           return counts;
         }
 
+        // Recolor map and legend after control changes
         function update() {
           el.yearLabel.textContent = el.year.value;
           const counts = aggregate();
-          const max = d3.max([...counts.values()]) || 0;
-          const scale = d3.scaleSequential(color).domain([0, max || 1]);
+          const max = d3.max([...counts.values()]) || 0;  // Get largest neighborhood count
+          const scale = d3.scaleSequential(color).domain([0, max || 1]);  // Map counts onto color
 
-          // left join: neighborhoods without rows get count = null (gray)
+          // Neighborhoods without rows get NO_DATA color
           geo.features.forEach((f) => {
             const c = counts.get(f.properties[GEO_KEY]);
             f.properties.count = c ?? null;
@@ -854,7 +844,7 @@
           });
           map.getSource("nbhds").setData(geo);
 
-          // legend
+          // Legend color gradient
           const stops = d3
             .range(0, 1.01, 0.1)
             .map((t) => color(t))
@@ -865,20 +855,33 @@
           document.getElementById("lg-min").textContent = 0;
         }
 
+        // Fit map to Chicago neighborhoods
+        function fitChicago(animate = true) {
+          if (!geo) return;
+          const bounds = new maplibregl.LngLatBounds();
+          geo.features.forEach((f) => {
+            const points = f.geometry.coordinates.flat(
+              f.geometry.type === "MultiPolygon" ? 2 : 1,
+            );
+            points.forEach((c) => bounds.extend(c));
+          });
+          map.fitBounds(bounds, { padding: 20, animate });
+        }
+
         map.on("load", async () => {
           [geo, rows] = await Promise.all([
-            d3.json(GEOJSON_URL),
-            d3.json(SUMMARY_URL),
+            d3.json(NBHD_GEOJSON),
+            d3.json(SUMMARY_JSON),
           ]);
 
-          // init controls from data
+          // Initialize controls from dataset
           const years = [...new Set(rows.map((r) => r.year))].sort(
             (a, b) => a - b,
           );
           el.year.min = years[0];
           el.year.max = years[years.length - 1];
           el.year.step = 1;
-          el.year.value = years.includes(DEFAULTS.year)
+          el.year.value = years.includes(DEFAULTS.year)  // Set year value to default
             ? DEFAULTS.year
             : years[years.length - 1];
 
@@ -898,7 +901,7 @@
             id: "nbhd-fill",
             type: "fill",
             source: "nbhds",
-            paint: { "fill-color": ["get", "fill"], "fill-opacity": 0.8 },
+            paint: { "fill-color": ["get", "fill"], "fill-opacity": 0.7 },
           });
           map.addLayer({
             id: "nbhd-line",
@@ -908,44 +911,37 @@
               "line-color": "#000",
               "line-width": [
                 "case",
-                ["boolean", ["feature-state", "hover"], false],
-                2.5,
+                ["boolean", ["feature-state", "hover"], false],  // Thicker outline when hovering over a neighborhood
+                2,
                 0.5,
               ],
             },
           });
 
-          // fit to Chicago
-          const b = new maplibregl.LngLatBounds();
-          geo.features.forEach((f) => {
-            const flat = f.geometry.coordinates.flat(
-              f.geometry.type === "MultiPolygon" ? 2 : 1,
-            );
-            flat.forEach((c) => b.extend(c));
-          });
-          map.fitBounds(b, { padding: 20, animate: false });
+          // Fit map to Chicago neighborhoods on load
+          fitChicago(false);
 
-          // hover interaction
+          // Hover interaction -- outline neighborhood that is being hovered over
           let hoverId = null;
           map.on("mousemove", "nbhd-fill", (e) => {
             map.getCanvas().style.cursor = "pointer";
             const f = e.features[0];
-            if (hoverId !== null)
+            if (hoverId !== null)  // Turn outline off for neighborhood previously in focus when moving to hover over another neighborhood
               map.setFeatureState(
                 { source: "nbhds", id: hoverId },
                 { hover: false },
               );
-            hoverId = f.id;
-            map.setFeatureState(
+            hoverId = f.id;  // New hover ID based on current neighborhood being hovered over
+            map.setFeatureState(  // Outline neighborhood being hovered over
               { source: "nbhds", id: hoverId },
               { hover: true },
             );
             const c = f.properties.count;
-            el.info.textContent = `${f.properties[GEO_KEY]}: ${c == null || c === "null" ? "no data" : c + " incidents"}`;
+            el.info.textContent = `${f.properties[GEO_KEY]}: ${c == null || c === "null" ? "No data" : c + " incidents"}`;
           });
           map.on("mouseleave", "nbhd-fill", () => {
             map.getCanvas().style.cursor = "";
-            if (hoverId !== null)
+            if (hoverId !== null)  // Turn outline off for neighborhood previously in focus when moving off the neighborhoods
               map.setFeatureState(
                 { source: "nbhds", id: hoverId },
                 { hover: false },
@@ -958,7 +954,7 @@
           el.secondary.addEventListener("change", update);
           el.domestic.addEventListener("change", update);
           el.primary.addEventListener("change", () => {
-            el.secondary.value = "";
+            el.secondary.value = "";  // Reset secondary dropdown to "All"
             updateSecondaryOptions();
             update();
           });
@@ -966,34 +962,11 @@
           update();
         });
 
-        function fitChicago(animate = true) {
-          if (!geo) return; // data not loaded yet
-          const bounds = new maplibregl.LngLatBounds();
-          geo.features.forEach((f) => {
-            const points = f.geometry.coordinates.flat(
-              f.geometry.type === "MultiPolygon" ? 2 : 1,
-            );
-            points.forEach((c) => bounds.extend(c));
-          });
-          map.fitBounds(bounds, { padding: 20, animate });
-        }
-
+        // Fit map to Chicago neighborhoods using the "Reset map zoom" button
         document
           .getElementById("zoom-fit")
           .addEventListener("click", () => fitChicago());
-
-        // document.getElementById("zoom-fit").addEventListener("click", () => {
-        //     const bounds = geojson.features.reduce((bounds, feature) => {
-        //         return bounds.extend(feature.geometry.coordinates);
-        //     }, new maplibregl.LngLatBounds());
-
-        //     map.fitBounds(bounds, { padding: 20 });
-        // });
       </script>
-    </section>
-
-    <section>
-      <h2>Acknowledgment</h2>
     </section>
 
     <section>

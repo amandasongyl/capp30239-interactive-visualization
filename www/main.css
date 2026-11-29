@@ -1,36 +1,32 @@
-/* these styles apply to the entire page */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
 section {
-  /* border: 1px solid grey; */
-  padding: 1em;
-  margin: 1em;
+  /* padding: 1em; */
+  margin: 0 0 3rem;
 }
 body {
   font-family: Gadugi, sans-serif;
 }
-table {
-  margin: 1em;
-}
-/* tbody > tr > td {
-  border-top: 1px solid black;
-} */
-thead {
-  font-weight: bold;
-}
 h1 {
   font-family: Gadugi, sans-serif;
-  /* background-color: #692A0B;
-            color: white; */
   font-size: 32px;
-  padding: 15px;
+  margin: 0 0 0.75rem;
+  /* padding: 15px; */
 }
 h2 {
   font-family: Gadugi, sans-serif;
-  /* background-color: #692A0B;
-            color: white; */
   font-size: 26px;
+  margin: 0 0 0.75rem;
+  /* padding: 15px; */
 }
 .narrative {
-  padding: 15px;
+  font-family: Gadugi, sans-serif;
+  font-size: 16px;
+  margin: 0 0 1.5rem;
+  /* padding: 15px; */
 }
 .chart2-btn {
   font-family: Gadugi, sans-serif;
@@ -103,14 +99,6 @@ h2 {
   cursor: default;
 }
 
-#choropleth-section {
-  font-family: Gadugi, "Segoe UI", sans-serif;
-}
-#choropleth-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0 0 10px;
-}
 #controls {
   display: flex;
   flex-wrap: wrap;
@@ -147,7 +135,7 @@ h2 {
   height: 120px;
   float: left;
   margin-right: 6px;
-  border: 1px solid #999;
+  border: 1px solid #b3b3b3;
 }
 #legend-labels {
   height: 120px;
@@ -163,7 +151,7 @@ h2 {
   display: inline-block;
   width: 12px;
   height: 12px;
-  background: lightgray;
+  background: #d9d9d9;
   border: 1px solid #999;
   vertical-align: middle;
   margin-right: 4px;
@@ -174,4 +162,9 @@ h2 {
   border: 1px solid #ccc;
   background: #f9f9f9;
   font-size: 13px;
+}
+@media (max-width: 900px) {
+  .scrolly { flex-direction: column; }
+  .scrolly-chart { flex: none; width: 100%; top: 0; background: #fff; z-index: 1; }
+  .story { min-height: 60vh; }
 }
