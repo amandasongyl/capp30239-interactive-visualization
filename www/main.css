@@ -163,8 +163,3 @@ h2 {
   background: #f9f9f9;
   font-size: 13px;
 }
-@media (max-width: 900px) {
-  .scrolly { flex-direction: column; }
-  .scrolly-chart { flex: none; width: 100%; top: 0; background: #fff; z-index: 1; }
-  .story { min-height: 60vh; }
-}

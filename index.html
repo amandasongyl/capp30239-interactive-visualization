@@ -18,10 +18,17 @@
 
     <div class="narrative">
       <p>
-        Chicago's crime trends are complex. While crime has generally declined over the past two decades, the city continues to record a high number of homicides and frequently ranks among the highest in total annual homicides among cities in the US. Its population size contributes to its crime count, but Chicago has also recorded substantially more homicides and shootings than New York City, despite NYC having a population that is around three times larger.
+        Chicago's crime trends are complex. While crime has generally declined
+        over the past two decades, the city continues to record a high number of
+        homicides and frequently ranks among the highest in total annual
+        homicides among cities in the US. Its population size contributes to its
+        crime count, but Chicago has also recorded substantially more homicides
+        and shootings than New York City, despite NYC having a population that
+        is around three times larger.
       </p>
       <p>
-        How has crime in Chicago evolved over time? How do crime trends and their distribution vary across crime types and neighborhoods?
+        How has crime in Chicago evolved over time? How do crime trends and
+        their distribution vary across crime types and neighborhoods?
       </p>
     </div>
 
@@ -35,17 +42,23 @@
     </nav> -->
 
     <section id="overall-crime">
-      <h2>Count of crime incidents by crime classification over the years</h2>
+      <h2>1. Count of crime incidents by crime classification over the years</h2>
 
       <div class="narrative">
         <p>
-            Using CLEARMAP classifications, crime incidents are grouped into three broad categories: Violent, Property, and Other.        
+          Using CLEARMAP classifications, crime incidents are grouped into three
+          broad categories: Violent, Property, and Other.
         </p>
         <p>
-            Violent crimes include homicide, sexual assault, robbery, aggravated assault, and aggravated battery. Property crimes include burglary, larceny/theft, motor vehicle theft, and arson. All remaining crime classifications are grouped under Other.        
+          Violent crimes include homicide, sexual assault, robbery, aggravated
+          assault, and aggravated battery. Property crimes include burglary,
+          larceny/theft, motor vehicle theft, and arson. All remaining crime
+          classifications are grouped under Other.
         </p>
         <p>
-            Violent crimes account for the smallest share of total incidents but have the greatest severity. Property crimes make up a larger share of incidents, although Other crimes still account for the largest share.
+          Violent crimes account for the smallest share of total incidents but
+          have the greatest severity. Property crimes make up a larger share of
+          incidents, although Other crimes still account for the largest share.
         </p>
       </div>
 
@@ -58,24 +71,20 @@
           <div class="story" data-story="1">
             <div class="story-narrative">
               <p>
-                Overall, the number of crime incidents has decreased over the
-                years, with a slight increasing trend post-Covid.
+                Crime has generally declined significantly over the past two
+                decades. However, the number of crime incidents has risen
+                modestly in the years following the pandemic post-2021.
               </p>
             </div>
           </div>
           <div class="story" data-story="2">
             <div class="story-narrative">
               <p>
-                Violent crimes seem to have decreased in magnitude over the
-                years.
-              </p>
-            </div>
-          </div>
-          <div class="story" data-story="3">
-            <div class="story-narrative">
-              <p>
-                Property crimes have similarly decreased in magnitude over the
-                years.
+                Violent crime has followed a similar pattern, declining over the
+                years before rising post-pandemic. Additionally, violent crime
+                incidents exceeded property crime incidents in 2021 and 2022,
+                departing from the usual pattern in which property crime often
+                accounts for a larger share than violent crime.
               </p>
             </div>
           </div>
@@ -110,7 +119,9 @@
           .append("g")
           .attr("transform", `translate(${margin.left},${margin.top})`);
 
-        const years = Array.from(new Set(data.map((d) => +d.year))).sort((a, b) => a - b);
+        const years = Array.from(new Set(data.map((d) => +d.year))).sort(
+          (a, b) => a - b,
+        );
         const categories = Array.from(new Set(data.map((d) => d.category)));
 
         const rolled = d3.rollup(
@@ -343,10 +354,6 @@
             setFocus("Violent");
             setExplore(false);
           }, // Focus on Violent crimes
-          3: () => {
-            setFocus("Property");
-            setExplore(false);
-          }, // Focus on Property crimes
           explore: () => {
             setFocus(null);
             setExplore(true);
@@ -371,12 +378,15 @@
 
     <section id="violent-crime">
       <h2>
-        Count of violent crime incidents by violent crime type over the years
+        2. Count of violent crime incidents by violent crime type over the years
       </h2>
 
       <div class="narrative">
         <p>
-            While violent crime has generally declined over the past two decades, this overall trend masks differences across individual crime types. Observing the individual violent crime components reveals how their trajectories differ over time.        
+          While violent crime has generally declined over the past two decades,
+          this overall trend masks differences across individual crime types.
+          Observing the individual violent crime components reveals how their
+          trajectories differ over time.
         </p>
       </div>
 
@@ -410,8 +420,8 @@
           <div class="story" data-story="1">
             <div class="story-narrative">
               <p>
-                The count of <strong>total violent crime incidents</strong> has steadily
-                decreased over the past 25 years, with a slight uptick
+                The count of <strong>total violent crime incidents</strong> has
+                steadily decreased over the past 25 years, with a slight uptick
                 post-Covid after 2021.
               </p>
             </div>
@@ -419,21 +429,33 @@
           <div class="story" data-story="2">
             <div class="story-narrative">
               <p>
-                <strong>Aggravated battery</strong> broadly mirrors the overall trend in violent crime, as it makes up a substantial share of violent crime incidents. Its decline over the years contributes significantly to the long-term reduction in violent crime.
+                <strong>Aggravated battery</strong> broadly mirrors the overall
+                trend in violent crime, as it makes up a substantial share of
+                violent crime incidents. Its decline over the years contributes
+                significantly to the long-term reduction in violent crime.
               </p>
             </div>
           </div>
           <div class="story" data-story="3">
             <div class="story-narrative">
               <p>
-                <strong>Aggravated assault</strong> also follows a similar downward trend, reinforcing the broader decline in violent crime over the past two decades as it also accounts for a substantial share of violent crime incidents.
+                <strong>Aggravated assault</strong> also follows a similar
+                downward trend, reinforcing the broader decline in violent crime
+                over the past two decades as it also accounts for a substantial
+                share of violent crime incidents.
               </p>
             </div>
           </div>
           <div class="story" data-story="4">
             <div class="story-narrative">
               <p>
-                Unlike other violent crime categories, <strong>homicide</strong> has followed a more uneven trajectory over the past two decades. Homicide counts declined substantially in the early 2000s and were rather stable through the mid-2010s, before fluctuating considerably and rising sharply around 2020. Counts have declined since 2022, but its long-term trend remains relatively volatile.
+                Unlike other violent crime categories,
+                <strong>homicide</strong> has followed a more uneven trajectory
+                over the past two decades. Homicide counts declined
+                substantially in the early 2000s and were rather stable through
+                the mid-2010s, before fluctuating considerably and rising
+                sharply around 2020. Counts have declined since 2022, but its
+                long-term trend remains relatively volatile.
               </p>
             </div>
           </div>
@@ -442,7 +464,9 @@
             <div class="story-narrative">
               <p><strong> Explore the trends: </strong></p>
               <p>
-                You may click the buttons above the chart to explore each violent crime type, and hover over the line to view counts by year.
+                You may click the buttons above the chart to explore each
+                violent crime type, and hover over the line to view counts by
+                year.
               </p>
             </div>
           </div>
@@ -626,7 +650,7 @@
           // Clear existing chart
           d3.select("#chart2").html("");
 
-          // Highlight button for the chart of the specific type 
+          // Highlight button for the chart of the specific type
           d3.selectAll(".chart2-btn").classed("active", function () {
             return d3.select(this).attr("data-type") === crimeType;
           });
@@ -676,7 +700,7 @@
             setExplore(true);
             showChart("total");
           },
-        };        
+        };
 
         const observer = new IntersectionObserver(
           (entries) => {
@@ -687,30 +711,35 @@
               storyActions[entry.target.dataset.story]();
             });
           },
-          { rootMargin: "-50% 0px -50% 0px" },  // Change occurs when a story crosses the middle of the screen
-        ); 
+          { rootMargin: "-50% 0px -50% 0px" }, // Change occurs when a story crosses the middle of the screen
+        );
 
         stories.forEach((story) => observer.observe(story));
-    
       </script>
     </section>
 
     <section id="interactive-map">
-      <h2>Distribution of crimes across geographic areas</h2>
+      <h2>3. Distribution of crime across geographic areas</h2>
 
       <div class="narrative">
         <p>
-            While overall crime counts provide an overview of how crime has evolved over time, they do not reveal the distribution of crime across Chicago's neighborhoods. Crime patterns may vary substantially across geographic areas, with some neighborhoods experiencing relatively higher numbers and specific types of incidents compared to others.
+          While overall crime counts provide an overview of how crime has
+          evolved over time, they do not reveal the distribution of crime across
+          Chicago's neighborhoods. Crime patterns may vary substantially across
+          geographic areas, with some neighborhoods experiencing relatively
+          higher numbers and specific types of incidents compared to others.
         </p>
         <p>
-            Toggle filters in the map to observe how crime incidents are distributed across Chicago, and how these patterns vary by crime type and year.
+          Use the filters on the map to explore how crime incidents are
+          distributed across Chicago, and how these patterns vary by crime type
+          and year.
         </p>
       </div>
 
       <div id="controls">
         <label>
           Year: <strong id="year-label">2025</strong>
-          <input type="range" id="year"/>
+          <input type="range" id="year" />
         </label>
         <label>
           Primary type
@@ -751,7 +780,7 @@
       <script>
         const NBHD_GEOJSON = "chicago_neighborhoods.geojson";
         const SUMMARY_JSON = "summary_choropleth.json";
-        const GEO_KEY = "pri_neigh";  // Neighborhood key in geojson that matches nbhd_id
+        const GEO_KEY = "pri_neigh"; // Neighborhood key in geojson that matches nbhd_id
         const DEFAULTS = { year: 2025, primary: "Homicide" };
 
         const style = {
@@ -768,7 +797,13 @@
             },
           },
           layers: [
-            { id: "simple-tiles", type: "raster", source: "raster-tiles", minzoom: 0, maxzoom: 22 },
+            {
+              id: "simple-tiles",
+              type: "raster",
+              source: "raster-tiles",
+              minzoom: 0,
+              maxzoom: 22,
+            },
           ],
         };
 
@@ -822,9 +857,9 @@
           const counts = new Map();
           for (const r of rows) {
             if (r.year !== year || r.primary_type !== p) continue;
-            if (s && r.secondary_type !== s) continue;  // Filter only if a secondary type is selected
-            if (d && String(r.domestic).toLowerCase() !== d) continue;  // Filter only if domestic is selected
-            counts.set(r.nbhd_id, (counts.get(r.nbhd_id) || 0) + r.count);  // Add count to neighborhood's running total
+            if (s && r.secondary_type !== s) continue; // Filter only if a secondary type is selected
+            if (d && String(r.domestic).toLowerCase() !== d) continue; // Filter only if domestic is selected
+            counts.set(r.nbhd_id, (counts.get(r.nbhd_id) || 0) + r.count); // Add count to neighborhood's running total
           }
           return counts;
         }
@@ -833,8 +868,8 @@
         function update() {
           el.yearLabel.textContent = el.year.value;
           const counts = aggregate();
-          const max = d3.max([...counts.values()]) || 0;  // Get largest neighborhood count
-          const scale = d3.scaleSequential(color).domain([0, max || 1]);  // Map counts onto color
+          const max = d3.max([...counts.values()]) || 0; // Get largest neighborhood count
+          const scale = d3.scaleSequential(color).domain([0, max || 1]); // Map counts onto color
 
           // Neighborhoods without rows get NO_DATA color
           geo.features.forEach((f) => {
@@ -881,7 +916,7 @@
           el.year.min = years[0];
           el.year.max = years[years.length - 1];
           el.year.step = 1;
-          el.year.value = years.includes(DEFAULTS.year)  // Set year value to default
+          el.year.value = years.includes(DEFAULTS.year) // Set year value to default
             ? DEFAULTS.year
             : years[years.length - 1];
 
@@ -901,7 +936,7 @@
             id: "nbhd-fill",
             type: "fill",
             source: "nbhds",
-            paint: { "fill-color": ["get", "fill"], "fill-opacity": 0.7 },
+            paint: { "fill-color": ["get", "fill"], "fill-opacity": 0.75 },
           });
           map.addLayer({
             id: "nbhd-line",
@@ -911,7 +946,7 @@
               "line-color": "#000",
               "line-width": [
                 "case",
-                ["boolean", ["feature-state", "hover"], false],  // Thicker outline when hovering over a neighborhood
+                ["boolean", ["feature-state", "hover"], false], // Thicker outline when hovering over a neighborhood
                 2,
                 0.5,
               ],
@@ -926,13 +961,15 @@
           map.on("mousemove", "nbhd-fill", (e) => {
             map.getCanvas().style.cursor = "pointer";
             const f = e.features[0];
-            if (hoverId !== null)  // Turn outline off for neighborhood previously in focus when moving to hover over another neighborhood
+            if (hoverId !== null)
+              // Turn outline off for neighborhood previously in focus when moving to hover over another neighborhood
               map.setFeatureState(
                 { source: "nbhds", id: hoverId },
                 { hover: false },
               );
-            hoverId = f.id;  // New hover ID based on current neighborhood being hovered over
-            map.setFeatureState(  // Outline neighborhood being hovered over
+            hoverId = f.id; // New hover ID based on current neighborhood being hovered over
+            map.setFeatureState(
+              // Outline neighborhood being hovered over
               { source: "nbhds", id: hoverId },
               { hover: true },
             );
@@ -941,7 +978,8 @@
           });
           map.on("mouseleave", "nbhd-fill", () => {
             map.getCanvas().style.cursor = "";
-            if (hoverId !== null)  // Turn outline off for neighborhood previously in focus when moving off the neighborhoods
+            if (hoverId !== null)
+              // Turn outline off for neighborhood previously in focus when moving off the neighborhoods
               map.setFeatureState(
                 { source: "nbhds", id: hoverId },
                 { hover: false },
@@ -954,7 +992,7 @@
           el.secondary.addEventListener("change", update);
           el.domestic.addEventListener("change", update);
           el.primary.addEventListener("change", () => {
-            el.secondary.value = "";  // Reset secondary dropdown to "All"
+            el.secondary.value = ""; // Reset secondary dropdown to "All"
             updateSecondaryOptions();
             update();
           });
