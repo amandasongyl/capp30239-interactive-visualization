@@ -1,4 +1,4 @@
-# {project name}
+# Crime in the Windy City
 
 Amanda Song
 
