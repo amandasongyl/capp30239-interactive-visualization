@@ -42,7 +42,9 @@
     </nav> -->
 
     <section id="overall-crime">
-      <h2>1. Count of crime incidents by crime classification over the years</h2>
+      <h2>
+        1. Count of crime incidents by crime classification over the years
+      </h2>
 
       <div class="narrative">
         <p>
@@ -79,6 +81,11 @@
           </div>
           <div class="story" data-story="2">
             <div class="story-narrative">
+              <p>PLACEHOLDER TEXT</p>
+            </div>
+          </div>
+          <div class="story" data-story="3">
+            <div class="story-narrative">
               <p>
                 Violent crime has followed a similar pattern, declining over the
                 years before rising post-pandemic. Additionally, violent crime
@@ -88,7 +95,6 @@
               </p>
             </div>
           </div>
-          <!-- End of story: Reset to normal chart and enable interactive legend -->
           <div class="story" data-story="explore">
             <div class="story-narrative">
               <p><strong> Explore the trends: </strong></p>
@@ -141,6 +147,17 @@
         });
         const stackedData = d3.stack().keys(categories)(stackInput);
 
+        // Tag category to each stack within the category, instead of only tagging to the parent
+        stackedData.forEach((layer) =>
+          layer.forEach((d) => (d.key = layer.key)),
+        );
+
+        // Compute yearly totals
+        const yearTotal = stackInput.map((row) => ({
+          year: row.year,
+          total: d3.sum(categories, (c) => row[c]),
+        }));
+
         // Scales
         const x = d3
           .scaleBand()
@@ -184,15 +201,16 @@
           .text("Year");
 
         // Y-axis
-        svg
+        // Store y-axis so so it can be easily redrawn
+        const yAxis = d3
+          .axisLeft(y)
+          .ticks(10)
+          .tickFormat((d) => `${d / 1000}k`);
+
+        const yAxisGroup = svg
           .append("g")
           .attr("class", "y-axis")
-          .call(
-            d3
-              .axisLeft(y)
-              .ticks(10)
-              .tickFormat((d) => `${d / 1000}k`),
-          )
+          .call(yAxis)
           .style("font-family", "Gadugi");
 
         svg
@@ -207,8 +225,8 @@
           .style("font-family", "Gadugi")
           .text("Count of crime incidents");
 
-        // Chart title
-        svg
+        // Chart title -- store chart title so text can be changed based on chart
+        const chartTitle = svg
           .append("text")
           .attr("class", "chart-title")
           .attr("x", -margin.left)
@@ -222,11 +240,57 @@
         const countText = svg
           .append("text")
           .attr("x", width)
-          .attr("y", -30) // Aligned with title
+          .attr("y", 0)
           .attr("text-anchor", "end")
           .style("font-size", "13px")
           .style("font-family", "Gadugi")
           .style("opacity", 0);
+
+        const format = d3.format(",");
+
+        // Shows the text of counts, with one category per line
+        function showCount(lines) {
+          countText.text(null); // Clear existing text
+          lines.forEach((line, i) => {
+            const row = countText
+              .append("tspan")
+              .attr("x", width)
+              .attr("dy", i === 0 ? "0em" : "1.25em")
+              .style("font-weight", line.bold ? "bold" : "normal");
+
+            // Append colored square symbol before category counts
+            if (line.color)
+              row.append("tspan").style("fill", line.color).text("\u25A0 ");
+            row.append("tspan").text(line.text);
+          });
+          countText.style("opacity", 1);
+        }
+
+        // Draw total bars
+        const totalLayer = svg
+          .append("g")
+          .attr("class", "total-layer")
+          .attr("fill", "#b3b3b3");
+
+        const totalBars = totalLayer
+          .selectAll("rect")
+          .data(yearTotal)
+          .join("rect")
+          .attr("x", (d) => x(d.year))
+          .attr("y", (d) => y(d.total))
+          .attr("height", (d) => height - y(d.total))
+          .attr("width", x.bandwidth())
+          .on("mouseover", function (event, d) {
+            d3.select(this).attr("stroke", "black").attr("stroke-width", 0.8);
+            showCount([
+              { text: `${d.year}` },
+              { text: `Total: ${format(d.total)}`, bold: true },
+            ]);
+          })
+          .on("mouseout", function () {
+            d3.select(this).attr("stroke", null);
+            countText.style("opacity", 0);
+          });
 
         // Draw stacked bars
         const layers = svg
@@ -245,17 +309,19 @@
           .attr("height", (d) => y(d[0]) - y(d[1]))
           .attr("width", x.bandwidth())
           .on("mouseover", function (event, d) {
-            const category = d3.select(this.parentNode).datum().key; // Get category from parent layer's key
-            const categoryCount = d[1] - d[0];
             const total = d3.sum(categories, (c) => d.data[c]);
-            const format = d3.format(",");
 
             d3.select(this).attr("stroke", "black").attr("stroke-width", 0.8);
-            countText
-              .text(
-                `${d.data.year} | Total: ${format(total)} | ${category}: ${format(categoryCount)}`,
-              )
-              .style("opacity", 1);
+
+            showCount([
+              { text: `${d.data.year}` },
+              { text: `Total: ${format(total)}`, bold: true },
+              ...categories.toReversed().map((c) => ({
+                text: `${c}: ${format(d.data[c])}`,
+                bold: c === d.key,
+                color: color(c),
+              })),
+            ]);
           })
           .on("mouseout", function () {
             d3.select(this).attr("stroke", null);
@@ -286,12 +352,14 @@
           .attr("transform", (d, i) => `translate(0, ${22 + i * 20})`)
           .style("cursor", "default");
 
+        // Create legend symbols
         legendItems
           .append("rect")
           .attr("width", 12)
           .attr("height", 12)
           .attr("fill", (d) => color(d));
 
+        // Create legend text
         legendItems
           .append("text")
           .attr("x", 18)
@@ -300,36 +368,73 @@
           .style("font-family", "Gadugi")
           .text((d) => d);
 
-        // Legend click to focus on a specific category
-        let selectedCategory = null;
+        // Switch between different chart views
+        let currentView = "total";
         const DIM_OPACITY = 0.4;
+        const TRANSITION = 500;
 
-        // Function for dimming logic (to focus on a specific category)
-        function setFocus(category) {
-          selectedCategory = category;
+        function setView(view, animate = true) {
+          currentView = view;
+          const t = d3
+            .transition()
+            .duration(animate ? TRANSITION : 0)
+            .ease(d3.easeCubicInOut);
 
-          // Dim non-selected stacks -- none dimmed if no category selected
+          const viewTotal = view === "total";
+          const focusCat = viewTotal || view === "stacked" ? null : view; // Null for total or stacked charts
+
+          // Y-axis scale (max value is customized based on focusCat)
+          const yMax = focusCat ? d3.max(stackInput, (r) => r[focusCat]) : maxY;
+          y.domain([0, yMax]).nice();
+          yAxisGroup.transition(t).call(yAxis);
+
+          // Total bars are visible only in the total view
+          totalLayer.style("pointer-events", viewTotal ? "auto" : "none"); //
+          totalLayer.transition(t).style("opacity", viewTotal ? 1 : 0);
+          totalBars
+            .transition(t)
+            .attr("y", (d) => y(d.total))
+            .attr("height", (d) => height - y(d.total));
+
+          // All stacked layers are shown in stacked view, and only the focus layer in category view
+          const focusLayerVisible = (key) =>
+            !viewTotal && (focusCat === null || key === focusCat);
+          layers.style("pointer-events", (l) =>
+            focusLayerVisible(l.key) ? "auto" : "none",
+          );
           layers
-            .transition()
-            .duration(300)
-            .style("opacity", (layer) =>
-              selectedCategory === null || layer.key === selectedCategory
-                ? 1
-                : DIM_OPACITY,
+            .transition(t)
+            .style("opacity", (l) => (focusLayerVisible(l.key) ? 1 : 0));
+
+          // Shift focus bars to sit on the x-axis, while the others stay stacked but are not visible
+          bars
+            .transition(t)
+            .attr("y", (d) =>
+              d.key === focusCat ? y(d.data[focusCat]) : y(d[1]),
+            )
+            .attr("height", (d) =>
+              d.key === focusCat
+                ? height - y(d.data[focusCat])
+                : y(d[0]) - y(d[1]),
             );
 
-          // Dim non-selected legend entries -- none dimmed if no category selected
+          // Legend is hidden in total view; else non-selected legend entries are dimmed in focus view
+          legend.transition(t).style("opacity", viewTotal ? 0 : 1);
           legendItems
-            .transition()
-            .duration(300)
+            .transition(t)
             .style("opacity", (c) =>
-              selectedCategory === null || c === selectedCategory
-                ? 1
-                : DIM_OPACITY,
+              focusCat === null || c === focusCat ? 1 : DIM_OPACITY,
             );
+
+          // Chart title varies based on focusCat
+          chartTitle.text(
+            focusCat
+              ? `Count of ${focusCat} Crime Incidents (2001-2025)`
+              : "Count of Crime Incidents (2001-2025)",
+          );
         }
 
-        // Legend (both cursor and click) is locked during scrolly stories and unlocked only in "explore" mode
+        // Legend (both cursor and click) is locked if exploreMode = false
         let exploreMode = false;
         function setExplore(on) {
           exploreMode = on;
@@ -338,26 +443,33 @@
 
         legendItems.on("click", function (event, d) {
           if (!exploreMode) return;
-          // Reset clicked category to null if it is already selected
-          setFocus(selectedCategory === d ? null : d);
+          // Reset view to stacked bar chart if the category is already selected
+          setView(currentView === d ? "stacked" : d);
         });
+
+        // Default chart shown even before the story begins
+        setView("total", false);
 
         // Scrollytelling
         const stories = document.querySelectorAll("#scrolly1 .story");
 
         const storyActions = {
           1: () => {
-            setFocus(null);
-            setExplore(false);
-          }, // Normal chart, legend locked
-          2: () => {
-            setFocus("Violent");
-            setExplore(false);
-          }, // Focus on Violent crimes
-          explore: () => {
-            setFocus(null);
+            setView("total");
             setExplore(true);
-          }, // Normal chart, legend unlocked
+          }, // Total bars without stacks
+          2: () => {
+            setView("stacked");
+            setExplore(true);
+          }, // Stacked bars
+          3: () => {
+            setView("Violent");
+            setExplore(true);
+          }, // Violent bars
+          explore: () => {
+            setView("stacked");
+            setExplore(true);
+          }, // Stacked chart, legend unlocked
         };
 
         const observer = new IntersectionObserver(
@@ -531,7 +643,7 @@
           const countText = svg
             .append("text")
             .attr("x", width)
-            .attr("y", -16) // Aligned with title
+            .attr("y", 0)
             .attr("text-anchor", "end")
             .style("font-size", "13px")
             .style("font-family", "Gadugi")
