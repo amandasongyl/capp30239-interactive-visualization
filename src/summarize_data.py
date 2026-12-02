@@ -52,4 +52,4 @@ def summarize_classifications(group, file_type, dest_path):
 if __name__ == "__main__":
     summarize_classifications(["year", "category"], "csv", CLASSIFICATIONS_SUMMARY)
     summarize_classifications(["year", "category", "fbi_code"], "csv", FBI_CODE_SUMMARY)
-    summarize_classifications(["year", "primary_type", "secondary_type", "domestic", "nbhd_id"], "json", CHOROPLETH_SUMMARY)
+    summarize_classifications(["year", "primary_type", "secondary_type", "nbhd_id"], "json", CHOROPLETH_SUMMARY)

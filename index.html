@@ -853,6 +853,8 @@
           Year: <strong id="year-label">2025</strong>
           <input type="range" id="year" />
         </label>
+        <button id="autoplay" type="button">Play</button>
+        <button id="reset-year">Reset year to 2025</button>
         <label>
           Primary type
           <select id="primary"></select>
@@ -860,14 +862,6 @@
         <label>
           Secondary type
           <select id="secondary"></select>
-        </label>
-        <label>
-          Domestic
-          <select id="domestic">
-            <option value="">All</option>
-            <option value="true">True</option>
-            <option value="false">False</option>
-          </select>
         </label>
         <button id="zoom-fit">Reset map zoom</button>
       </div>
@@ -928,7 +922,7 @@
         map.addControl(new maplibregl.NavigationControl(), "top-left");
 
         const NO_DATA = "#d9d9d9";
-        const color = (t) => d3.interpolateBlues(0.15 + 0.85 * t); // Remap colors to distinguish the lightest colors from missing values
+        const color = (t) => d3.interpolateBlues(0.1 + 0.9 * t); // Remap colors to distinguish the lightest colors from missing values
 
         let geo, rows;
         const el = {
@@ -936,7 +930,6 @@
           yearLabel: document.getElementById("year-label"),
           primary: document.getElementById("primary"),
           secondary: document.getElementById("secondary"),
-          domestic: document.getElementById("domestic"),
           info: document.getElementById("info"),
         };
 
@@ -960,27 +953,52 @@
           fillSelect(el.secondary, opts, el.secondary.value, "All");
         }
 
-        // Filter based on dropdown values and sum counts by neighborhood
+        // Filter based on dropdown values and sum counts by neighborhood for the given year
         function aggregate() {
           const year = +el.year.value;
           const p = el.primary.value;
           const s = el.secondary.value;
-          const d = el.domestic.value; // "", "true", "false"
           const counts = new Map();
           for (const r of rows) {
             if (r.year !== year || r.primary_type !== p) continue;
             if (s && r.secondary_type !== s) continue; // Filter only if a secondary type is selected
-            if (d && String(r.domestic).toLowerCase() !== d) continue; // Filter only if domestic is selected
             counts.set(r.nbhd_id, (counts.get(r.nbhd_id) || 0) + r.count); // Add count to neighborhood's running total
           }
           return counts;
+        }
+
+        // Obtain the highest count across all years and neighborhoods for the selected primary and secondary type
+        function maxAcrossYears() {
+            const p = el.primary.value;
+            const s = el.secondary.value;
+            const totals = new Map();
+            for (const r of rows) {
+                if (r.primary_type !== p) continue;
+                if (s && r.secondary_type !== s) continue;
+                const key = `${r.year}${r.nbhd_id}`;
+                totals.set(key, (totals.get(key) || 0) + r.count);
+            }
+            return d3.max(totals.values()) || 0;
+            }
+
+        // Recompute highest count only if the primary and secondary type selections change
+        let currentKey = null;
+        let currentMax = 0;
+
+        function getMaxCount() {
+            const key = `${el.primary.value}${el.secondary.value}`;
+            if (key !== currentKey) {
+                currentKey = key;
+                currentMax = maxAcrossYears();
+            }
+            return currentMax;
         }
 
         // Recolor map and legend after control changes
         function update() {
           el.yearLabel.textContent = el.year.value;
           const counts = aggregate();
-          const max = d3.max([...counts.values()]) || 0; // Get largest neighborhood count
+          const max = getMaxCount(); // Get largest count across all years for the selected crime
           const scale = d3.scaleSequential(color).domain([0, max || 1]); // Map counts onto color
 
           // Neighborhoods without rows get NO_DATA color
@@ -1028,9 +1046,7 @@
           el.year.min = years[0];
           el.year.max = years[years.length - 1];
           el.year.step = 1;
-          el.year.value = years.includes(DEFAULTS.year) // Set year value to default
-            ? DEFAULTS.year
-            : years[years.length - 1];
+          el.year.value = DEFAULTS.year // Set year value to default
 
           const primaries = [
             ...new Set(rows.map((r) => r.primary_type)),
@@ -1048,7 +1064,7 @@
             id: "nbhd-fill",
             type: "fill",
             source: "nbhds",
-            paint: { "fill-color": ["get", "fill"], "fill-opacity": 0.75 },
+            paint: { "fill-color": ["get", "fill"], "fill-opacity": 0.8 },
           });
           map.addLayer({
             id: "nbhd-line",
@@ -1102,12 +1118,57 @@
 
           el.year.addEventListener("input", update);
           el.secondary.addEventListener("change", update);
-          el.domestic.addEventListener("change", update);
           el.primary.addEventListener("change", () => {
             el.secondary.value = ""; // Reset secondary dropdown to "All"
             updateSecondaryOptions();
             update();
           });
+
+          // Autoplay function
+          const AUTOPLAY_INTERVAL = 300;                       
+            const playBtn = document.getElementById("autoplay");
+            const resetBtn = document.getElementById("reset-year");
+            resetBtn.textContent = `Reset year to ${DEFAULTS.year}`;
+
+            let timerId = null;
+            
+            function stopAutoplay() {
+                if (timerId !== null) {
+                    clearInterval(timerId);
+                    timerId = null;
+                }
+                playBtn.textContent = "Play";
+            }
+
+            function startAutoplay() {
+                playBtn.textContent = "Pause";
+                timerId = setInterval(() => {
+                    const min = +el.year.min;
+                    const max = +el.year.max;
+                    const step = +el.year.step;
+                    let next = +el.year.value + step;
+
+                    if (next > max) next = min;  // Autoplay loops back to the start once the max year is reached
+                    el.year.value = next;
+                    update();  // Update map 
+                }, AUTOPLAY_INTERVAL);
+            }
+
+            // Start or pause autoplay on click
+            playBtn.addEventListener("click", () => {
+                if (timerId === null) startAutoplay();
+                else stopAutoplay();
+            });
+
+            // Pause autoplay (if started) and reset to default year
+            resetBtn.addEventListener("click", () => {
+                stopAutoplay();
+                el.year.value = DEFAULTS.year;
+                update();
+            });
+
+            // Pause autoplay if user uses the slider
+            el.year.addEventListener("pointerdown", stopAutoplay);
 
           update();
         });
