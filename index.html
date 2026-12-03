@@ -14,32 +14,35 @@
     />
   </head>
   <body>
-    <h1>Crime in the Windy City</h1>
+    <header class="page-title">
+      <div class="page-title-text">
+        <h1>Crime in the Windy City</h1>
+            <p>
+            Chicago's crime trends are complex. While crime has generally declined
+            over the past two decades, the city continues to record a high number of
+            homicides and frequently ranks among the highest in total annual
+            homicides among cities in the US. Its population size contributes to its
+            crime count, but Chicago has also recorded substantially more homicides
+            and shootings than New York City, despite NYC having a population that
+            is around three times larger.
+        </p>
+        <p>
+            How has crime in Chicago evolved over time? How do crime trends and
+            their distribution vary across crime types and neighborhoods?
+        </p>
+      </div>
+    
+      <div class="page-title-image">
+        <img src="clean-data/cover_image.png" alt="Image of Chicago PD"><br>
+      </div>
+    </header>
 
+    <main>
     <div class="narrative">
       <p>
-        Chicago's crime trends are complex. While crime has generally declined
-        over the past two decades, the city continues to record a high number of
-        homicides and frequently ranks among the highest in total annual
-        homicides among cities in the US. Its population size contributes to its
-        crime count, but Chicago has also recorded substantially more homicides
-        and shootings than New York City, despite NYC having a population that
-        is around three times larger.
-      </p>
-      <p>
-        How has crime in Chicago evolved over time? How do crime trends and
-        their distribution vary across crime types and neighborhoods?
+        PLACEHOLDER
       </p>
     </div>
-
-    <!-- <nav>
-      <h2 id="nav-title">Contents</h2>
-      <ol>
-        <li><a href="#overall-crime">Overall crime incidents by crime classification</a></li>
-        <li><a href="#violent-crime">Violent crime incidents by crime type</a></li>
-        <li><a href="#interactive-map">Interactive map of crime incidents</a></li>
-      </ol>
-    </nav> -->
 
     <section id="overall-crime">
       <h2>
@@ -47,7 +50,7 @@
       </h2>
 
       <div class="narrative">
-        <p>
+        <!-- <p>
           Using CLEARMAP classifications, crime incidents are grouped into three
           broad categories: Violent, Property, and Other.
         </p>
@@ -61,7 +64,7 @@
           Violent crimes account for the smallest share of total incidents but
           have the greatest severity. Property crimes make up a larger share of
           incidents, although Other crimes still account for the largest share.
-        </p>
+        </p> -->
       </div>
 
       <div class="scrolly" id="scrolly1">
@@ -81,17 +84,35 @@
           </div>
           <div class="story" data-story="2">
             <div class="story-narrative">
-              <p>PLACEHOLDER TEXT</p>
+              <p>
+                Using CLEARmap<sup>1</sup> classifications, crime incidents are grouped into three
+                broad categories: <strong>Violent</strong>, <strong>Property</strong>, and <strong>Other</strong>.
+                </p>
+                <p>
+                <strong>Violent</strong> crime accounts for the smallest share of total but have the greatest severity, including homicide, sexual assault, robbery, aggravated
+                assault, and aggravated battery. 
+                </p>
+                <p><strong>Property</strong> crime includes burglary, larceny/theft, motor vehicle theft, and arson.</p>
+                <p>All remaining crime classifications are grouped under <strong>Other<sup>2</sup></strong>.
+                </p>
+                <p class="footnote">
+                    <sup>1</sup>CLEARmap (Citizen Law Enforcement Analysis and Reporting Map) is an interactive public safety application created by the Chicago Police Department to expand awareness of criminal activity in Chicago.
+                </p>
+                <p class="footnote">
+                    <sup>2</sup>Other crime includes ... INSERT CRIME TYPES
+                </p>
             </div>
           </div>
           <div class="story" data-story="3">
             <div class="story-narrative">
-              <p>
-                Violent crime has followed a similar pattern, declining over the
-                years before rising post-pandemic. Additionally, violent crime
+                <p>
+                <strong>Violent</strong> crime generally followed a similar pattern as the overall trend, declining over the
+                years before rising post-pandemic.</p>
+                <p>However, it remained rather stagnant from 2015 to 2020 and had a more gradual decreaseing pattern pre-pandemic. 
+                <!-- Violent crime
                 incidents exceeded property crime incidents in 2021 and 2022,
                 departing from the usual pattern in which property crime often
-                accounts for a larger share than violent crime.
+                accounts for a larger share than violent crime. -->
               </p>
             </div>
           </div>
@@ -310,18 +331,27 @@
           .attr("width", x.bandwidth())
           .on("mouseover", function (event, d) {
             const total = d3.sum(categories, (c) => d.data[c]);
+            const categoryCount = d[1] - d[0];
 
             d3.select(this).attr("stroke", "black").attr("stroke-width", 0.8);
 
-            showCount([
+            if (currentView === "stacked") {
+                showCount([
+                { text: `${d.data.year}` },
+                { text: `Total: ${format(total)}`, bold: true },
+                ...categories.toReversed().map((c) => ({
+                    text: `${c}: ${format(d.data[c])}`,
+                    bold: c === d.key,
+                    color: color(c),
+                })),
+                ]);
+            }
+            else {
+                showCount([
               { text: `${d.data.year}` },
-              { text: `Total: ${format(total)}`, bold: true },
-              ...categories.toReversed().map((c) => ({
-                text: `${c}: ${format(d.data[c])}`,
-                bold: c === d.key,
-                color: color(c),
-              })),
+              { text: `${d.key}: ${format(categoryCount)}`, bold: true, color: color(d.key)}
             ]);
+            }
           })
           .on("mouseout", function () {
             d3.select(this).attr("stroke", null);
@@ -379,7 +409,7 @@
             .transition()
             .duration(animate ? TRANSITION : 0)
             .ease(d3.easeCubicInOut);
-
+            
           const viewTotal = view === "total";
           const focusCat = viewTotal || view === "stacked" ? null : view; // Null for total or stacked charts
 
@@ -429,8 +459,8 @@
           // Chart title varies based on focusCat
           chartTitle.text(
             focusCat
-              ? `Count of ${focusCat} Crime Incidents (2001-2025)`
-              : "Count of Crime Incidents (2001-2025)",
+              ? `Count of ${focusCat} Crime Incidents in Chicago (2001-2025)`
+              : "Count of Crime Incidents in Chicago (2001-2025)",
           );
         }
 
@@ -456,15 +486,15 @@
         const storyActions = {
           1: () => {
             setView("total");
-            setExplore(true);
+            setExplore(false);
           }, // Total bars without stacks
           2: () => {
             setView("stacked");
-            setExplore(true);
+            setExplore(false);
           }, // Stacked bars
           3: () => {
             setView("Violent");
-            setExplore(true);
+            setExplore(false);
           }, // Violent bars
           explore: () => {
             setView("stacked");
@@ -840,7 +870,7 @@
                 countText
                   .text(
                     isShare
-                      ? `Year: ${d.year} | ${s.type}: ${d3.format(".1%")(d.count)}`
+                      ? `Year: ${d.year} | ${legendLabels[s.type]}: ${d3.format(".1%")(d.count)}`
                       : `Year: ${d.year} | Count: ${d3.format(",")(d.count)}`,
                   )
                   .style("opacity", 1);
@@ -857,11 +887,11 @@
           // Clear existing chart
           d3.select("#chart2").html("");
 
-          // Highlight button for the chart of the specific type
-          d3.selectAll(".chart2-btn").classed("active", function () {
-            return d3.select(this).attr("data-type") === crimeType;
-          });
-
+            // Highlight button for the chart of the specific type
+            d3.selectAll(".chart2-btn").classed("active", function () {
+                return d3.select(this).attr("data-type") === crimeType;
+            });
+                    
           // Draw chart
           violentCrimeType(data, crimeType);
         }
@@ -873,7 +903,7 @@
         let exploreMode = false;
         function setExplore(on) {
           exploreMode = on;
-          d3.select("#chart2-buttons").classed("locked", !on);
+          d3.select("#chart2-buttons").style("display", on ? "" : "none");
         }
 
         // Clicks are ignored unless in explore mode
@@ -887,19 +917,19 @@
 
         const storyActions = {
           1: () => {
-            setExplore(true);
+            setExplore(false);
             showChart("share");
           },
           2: () => {
-            setExplore(true);
+            setExplore(false);
             showChart("04B");
           },
           3: () => {
-            setExplore(true);
+            setExplore(false);
             showChart("04A");
           },
           4: () => {
-            setExplore(true);
+            setExplore(false);
             showChart("01A");
           },
           explore: () => {
@@ -950,11 +980,11 @@
         <button id="autoplay" type="button">Play</button>
         <button id="reset-year">Reset year to 2025</button>
         <label>
-          Primary type
+          <strong>Primary type</strong>
           <select id="primary"></select>
         </label>
         <label>
-          Secondary type
+          <strong>Secondary type</strong>
           <select id="secondary"></select>
         </label>
         <button id="zoom-fit">Reset map zoom</button>
@@ -1273,7 +1303,9 @@
           .addEventListener("click", () => fitChicago());
       </script>
     </section>
+    </main>
 
+    <footer>
     <section>
       <h2>Sources</h2>
       <ol>
@@ -1296,7 +1328,11 @@
             >Chicago Neighborhoods Boundaries</a
           >
         </li>
+        <li>
+          <a href="https://www.chicagopolice.org/clearmap-application/"></a>
+        </li>
       </ol>
     </section>
+    </footer>
   </body>
 </html>
