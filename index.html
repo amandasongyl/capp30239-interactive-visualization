@@ -523,6 +523,9 @@
             <button class="chart2-btn" id="chart2-btn6" data-type="04B">
               04B - Aggravated Battery
             </button>
+            <button class="chart2-btn" id="chart2-btn7" data-type="share">
+              % Share of Total
+            </button>
           </div>
 
           <div id="chart2"></div>
@@ -531,11 +534,12 @@
         <div class="scrolly-story">
           <div class="story" data-story="1">
             <div class="story-narrative">
-              <p>
+              <!-- <p>
                 The count of <strong>total violent crime incidents</strong> has
                 steadily decreased over the past 25 years, with a slight uptick
                 post-Covid after 2021.
-              </p>
+              </p> -->
+              <p>PLACEHOLDER</p>
             </div>
           </div>
           <div class="story" data-story="2">
@@ -571,7 +575,7 @@
               </p>
             </div>
           </div>
-          <!-- End of story: Reset to total chart and enable interactive buttons -->
+          <!-- End of story: Reset to total chart -->
           <div class="story" data-story="explore">
             <div class="story-narrative">
               <p><strong> Explore the trends: </strong></p>
@@ -591,6 +595,27 @@
           "clean-data/crimes_summary/summary_fbi_code.csv",
         );
 
+        // Color for each type (used in line charts and share chart)
+        const typeColors = {
+          // RELOOK AT COLORS !!!!!!!!!!!!!!!!
+          total: "#000000",
+          "01A": "#D55E00",
+          "02": "#CC79A7",
+          "03": "#009E73",
+          "04A": "#0072B2",
+          "04B": "#E69F00",
+        };
+
+        // Order of types in share chart and corresponding legend labels
+        const shareTypes = ["01A", "02", "03", "04A", "04B"];
+        const legendLabels = {
+          "01A": "01A - Homicide",
+          "02": "02 - Sexual Assault",
+          "03": "03 - Robbery",
+          "04A": "04A - Aggravated Assault",
+          "04B": "04B - Aggravated Battery",
+        };
+
         function violentCrimeType(data, crimeType) {
           const titleMapping = {
             total: "Total Violent",
@@ -601,30 +626,56 @@
             "04B": "04B - Aggravated Battery",
           };
 
+          const isShare = crimeType === "share";
+
           // Filter data for category "Violent"
           let filteredData = data.filter((d) => d.category === "Violent");
 
           // Group and aggregate if crimeType is "total", otherwise filter by fbi_code
-          let processedData;
-          if (crimeType === "total") {
-            const rolled = d3.rollup(
-              filteredData,
-              (v) => d3.sum(v, (d) => d.count),
-              (d) => d.year,
-            );
-            processedData = Array.from(rolled, ([year, count]) => ({
-              year: +year,
-              count,
-            })).sort((a, b) => d3.ascending(a.year, b.year));
-          } else {
-            processedData = filteredData
-              .filter((d) => d.fbi_code === crimeType)
+          function getCounts(type) {
+            if (type === "total") {
+              const rolled = d3.rollup(
+                filteredData,
+                (v) => d3.sum(v, (d) => d.count),
+                (d) => d.year,
+              );
+              return Array.from(rolled, ([year, count]) => ({
+                year: +year,
+                count,
+              })).sort((a, b) => d3.ascending(a.year, b.year));
+            }
+            return filteredData
+              .filter((d) => d.fbi_code === type)
               .map((d) => ({ year: +d.year, count: +d.count }))
               .sort((a, b) => d3.ascending(a.year, b.year));
           }
 
+          // Chart lines data
+          let series;
+          if (isShare) {
+            const counts = d3.rollup(
+              filteredData,
+              (v) => d3.sum(v, (d) => d.count),
+              (d) => +d.year,
+              (d) => d.fbi_code,
+            );
+            const yearList = [...counts.keys()].sort(d3.ascending);
+            series = shareTypes.map((type) => ({
+              type,
+              values: yearList.map((year) => {
+                const row = counts.get(year);
+                return {
+                  year,
+                  count: (row.get(type) || 0) / d3.sum(row.values()),
+                }; // Get counts as a % of total
+              }),
+            }));
+          } else {
+            series = [{ type: crimeType, values: getCounts(crimeType) }];
+          }
+
           // Dimensions
-          const margin = { top: 55, right: 20, bottom: 50, left: 75 };
+          const margin = { top: 75, right: 20, bottom: 50, left: 75 };
           const width = 800 - margin.left - margin.right;
           const height = 400 - margin.top - margin.bottom;
 
@@ -643,7 +694,7 @@
           const countText = svg
             .append("text")
             .attr("x", width)
-            .attr("y", 0)
+            .attr("y", -45)
             .attr("text-anchor", "end")
             .style("font-size", "13px")
             .style("font-family", "Gadugi")
@@ -652,12 +703,15 @@
           // Scales
           const x = d3
             .scalePoint()
-            .domain(processedData.map((d) => d.year))
+            .domain(series[0].values.map((d) => d.year))
             .range([0, width]);
 
+          const yMax = isShare
+            ? 0.45
+            : d3.max(series, (s) => d3.max(s.values, (d) => d.count));
           const y = d3
             .scaleLinear()
-            .domain([0, d3.max(processedData, (d) => d.count)])
+            .domain([0, yMax])
             .nice()
             .range([height, 0]);
 
@@ -667,7 +721,10 @@
             .tickValues(d3.range(2001, 2026, 5))
             .tickFormat(d3.format("d"));
 
-          const yAxis = d3.axisLeft(y).ticks(5).tickFormat(d3.format(","));
+          const yAxis = d3
+            .axisLeft(y)
+            .ticks(5)
+            .tickFormat(isShare ? d3.format(".0%") : d3.format(","));
 
           // X-axis
           svg
@@ -712,49 +769,87 @@
           svg
             .append("text")
             .attr("x", -40)
-            .attr("y", -16)
+            .attr("y", -45)
             .style("font-size", "16px")
             .style("font-weight", "bold")
             .style("font-family", "Gadugi")
             .text(
-              `Count of ${titleMapping[crimeType]} Crime Incidents (2001-2025)`,
+              isShare
+                ? "Share of Violent Crime Incidents by Type (2001-2025)"
+                : `Count of ${titleMapping[crimeType]} Crime Incidents (2001-2025)`,
             );
 
-          // Draw line
+          // Legend for share chart
+          if (isShare) {
+            const legend = svg
+              .append("g")
+              .attr("transform", "translate(-40, -22)");
+            let xPosition = 0;
+            series.forEach((s) => {
+              const item = legend
+                .append("g")
+                .attr("transform", `translate(${xPosition}, 0)`);
+              item
+                .append("rect")
+                .attr("y", 4)
+                .attr("width", 14)
+                .attr("height", 2)
+                .attr("fill", typeColors[s.type]); // Create legend symbols
+              const label = item // Create legend text
+                .append("text")
+                .attr("x", 20)
+                .attr("y", 9)
+                .style("font-size", "11px")
+                .style("font-family", "Gadugi")
+                .text(legendLabels[s.type]);
+              xPosition += 20 + label.node().getComputedTextLength() + 20; // Dynamic position to create even spacing between labels
+            });
+          }
+
+          // Draw lines
           const line = d3
             .line()
             .x((d) => x(d.year))
             .y((d) => y(d.count));
 
-          svg
-            .append("path")
-            .datum(processedData)
-            .attr("fill", "none")
-            .attr("stroke", "#005899")
-            .attr("stroke-width", 3)
-            .attr("d", line);
+          series.forEach((s) => {
+            svg
+              .append("path")
+              .datum(s.values)
+              .attr("fill", "none")
+              .attr("stroke", typeColors[s.type])
+              .attr("stroke-width", 3)
+              .attr("d", line);
+          });
 
           // Add text to indicate year and counts of hover in the fixed position (specified earlier)
-          svg
-            .selectAll("circle")
-            .data(processedData)
-            .join("circle")
-            .attr("class", "hover")
-            .attr("cx", (d) => x(d.year))
-            .attr("cy", (d) => y(d.count))
-            .attr("r", 5)
-            .attr("fill", "#005899")
-            .style("opacity", 0)
-            .on("mouseover", function (event, d) {
-              d3.select(this).style("opacity", 1);
-              countText
-                .text(`Year: ${d.year} | Count: ${d3.format(",")(d.count)}`)
-                .style("opacity", 1);
-            })
-            .on("mouseout", function () {
-              d3.select(this).style("opacity", 0);
-              countText.style("opacity", 0);
-            });
+          series.forEach((s) => {
+            svg
+              .append("g")
+              .selectAll("circle")
+              .data(s.values)
+              .join("circle")
+              .attr("class", "hover")
+              .attr("cx", (d) => x(d.year))
+              .attr("cy", (d) => y(d.count))
+              .attr("r", 5)
+              .attr("fill", typeColors[s.type])
+              .style("opacity", 0)
+              .on("mouseover", function (event, d) {
+                d3.select(this).style("opacity", 1);
+                countText
+                  .text(
+                    isShare
+                      ? `Year: ${d.year} | ${s.type}: ${d3.format(".1%")(d.count)}`
+                      : `Year: ${d.year} | Count: ${d3.format(",")(d.count)}`,
+                  )
+                  .style("opacity", 1);
+              })
+              .on("mouseout", function () {
+                d3.select(this).style("opacity", 0);
+                countText.style("opacity", 0);
+              });
+          });
         }
 
         // Display chart of the specific crime type
@@ -772,7 +867,7 @@
         }
 
         // Default chart shown even before the story begins
-        showChart("total");
+        showChart("share");
 
         // Buttons are locked during scrolly stories and unlocked only in "explore" mode
         let exploreMode = false;
@@ -786,26 +881,25 @@
           if (!exploreMode) return;
           showChart(d3.select(this).attr("data-type"));
         });
-        // SEE IF WANT TO ADD ANY TRANSITIONS TO MAKE IT SMOOTHER (maybe use D3's .join() with .transition() instead of .html(""))
 
         // Scrollytelling
         const stories = document.querySelectorAll("#scrolly2 .story");
 
         const storyActions = {
           1: () => {
-            setExplore(false);
-            showChart("total");
+            setExplore(true);
+            showChart("share");
           },
           2: () => {
-            setExplore(false);
+            setExplore(true);
             showChart("04B");
           },
           3: () => {
-            setExplore(false);
+            setExplore(true);
             showChart("04A");
           },
           4: () => {
-            setExplore(false);
+            setExplore(true);
             showChart("01A");
           },
           explore: () => {
@@ -969,29 +1063,29 @@
 
         // Obtain the highest count across all years and neighborhoods for the selected primary and secondary type
         function maxAcrossYears() {
-            const p = el.primary.value;
-            const s = el.secondary.value;
-            const totals = new Map();
-            for (const r of rows) {
-                if (r.primary_type !== p) continue;
-                if (s && r.secondary_type !== s) continue;
-                const key = `${r.year}${r.nbhd_id}`;
-                totals.set(key, (totals.get(key) || 0) + r.count);
-            }
-            return d3.max(totals.values()) || 0;
-            }
+          const p = el.primary.value;
+          const s = el.secondary.value;
+          const totals = new Map();
+          for (const r of rows) {
+            if (r.primary_type !== p) continue;
+            if (s && r.secondary_type !== s) continue;
+            const key = `${r.year}${r.nbhd_id}`;
+            totals.set(key, (totals.get(key) || 0) + r.count);
+          }
+          return d3.max(totals.values()) || 0;
+        }
 
         // Recompute highest count only if the primary and secondary type selections change
         let currentKey = null;
         let currentMax = 0;
 
         function getMaxCount() {
-            const key = `${el.primary.value}${el.secondary.value}`;
-            if (key !== currentKey) {
-                currentKey = key;
-                currentMax = maxAcrossYears();
-            }
-            return currentMax;
+          const key = `${el.primary.value}${el.secondary.value}`;
+          if (key !== currentKey) {
+            currentKey = key;
+            currentMax = maxAcrossYears();
+          }
+          return currentMax;
         }
 
         // Recolor map and legend after control changes
@@ -1046,7 +1140,7 @@
           el.year.min = years[0];
           el.year.max = years[years.length - 1];
           el.year.step = 1;
-          el.year.value = DEFAULTS.year // Set year value to default
+          el.year.value = DEFAULTS.year; // Set year value to default
 
           const primaries = [
             ...new Set(rows.map((r) => r.primary_type)),
@@ -1125,50 +1219,50 @@
           });
 
           // Autoplay function
-          const AUTOPLAY_INTERVAL = 300;                       
-            const playBtn = document.getElementById("autoplay");
-            const resetBtn = document.getElementById("reset-year");
-            resetBtn.textContent = `Reset year to ${DEFAULTS.year}`;
+          const AUTOPLAY_INTERVAL = 300;
+          const playBtn = document.getElementById("autoplay");
+          const resetBtn = document.getElementById("reset-year");
+          resetBtn.textContent = `Reset year to ${DEFAULTS.year}`;
 
-            let timerId = null;
-            
-            function stopAutoplay() {
-                if (timerId !== null) {
-                    clearInterval(timerId);
-                    timerId = null;
-                }
-                playBtn.textContent = "Play";
+          let timerId = null;
+
+          function stopAutoplay() {
+            if (timerId !== null) {
+              clearInterval(timerId);
+              timerId = null;
             }
+            playBtn.textContent = "Play";
+          }
 
-            function startAutoplay() {
-                playBtn.textContent = "Pause";
-                timerId = setInterval(() => {
-                    const min = +el.year.min;
-                    const max = +el.year.max;
-                    const step = +el.year.step;
-                    let next = +el.year.value + step;
+          function startAutoplay() {
+            playBtn.textContent = "Pause";
+            timerId = setInterval(() => {
+              const min = +el.year.min;
+              const max = +el.year.max;
+              const step = +el.year.step;
+              let next = +el.year.value + step;
 
-                    if (next > max) next = min;  // Autoplay loops back to the start once the max year is reached
-                    el.year.value = next;
-                    update();  // Update map 
-                }, AUTOPLAY_INTERVAL);
-            }
+              if (next > max) next = min; // Autoplay loops back to the start once the max year is reached
+              el.year.value = next;
+              update(); // Update map
+            }, AUTOPLAY_INTERVAL);
+          }
 
-            // Start or pause autoplay on click
-            playBtn.addEventListener("click", () => {
-                if (timerId === null) startAutoplay();
-                else stopAutoplay();
-            });
+          // Start or pause autoplay on click
+          playBtn.addEventListener("click", () => {
+            if (timerId === null) startAutoplay();
+            else stopAutoplay();
+          });
 
-            // Pause autoplay (if started) and reset to default year
-            resetBtn.addEventListener("click", () => {
-                stopAutoplay();
-                el.year.value = DEFAULTS.year;
-                update();
-            });
+          // Pause autoplay (if started) and reset to default year
+          resetBtn.addEventListener("click", () => {
+            stopAutoplay();
+            el.year.value = DEFAULTS.year;
+            update();
+          });
 
-            // Pause autoplay if user uses the slider
-            el.year.addEventListener("pointerdown", stopAutoplay);
+          // Pause autoplay if user uses the slider
+          el.year.addEventListener("pointerdown", stopAutoplay);
 
           update();
         });
