@@ -17,638 +17,648 @@
     <header class="page-title">
       <div class="page-title-text">
         <h1>Crime in the Windy City</h1>
-            <p>
-            Chicago's crime trends are complex. While crime has generally declined
-            over the past two decades, the city continues to record a high number of
-            homicides and frequently ranks among the highest in total annual
-            homicides among cities in the US. Its population size contributes to its
-            crime count, but Chicago has also recorded substantially more homicides
-            and shootings than New York City, despite NYC having a population that
-            is around three times larger.
+        <p>
+          Chicago's crime trends are complex. While crime has generally declined
+          over the past two decades, the city continues to record a high number
+          of homicides and frequently ranks among the highest in total annual
+          homicides among cities in the US. Its population size contributes to
+          its crime count, but Chicago has also recorded substantially more
+          homicides and shootings than New York City, despite NYC having a
+          population that is around three times larger.
         </p>
         <p>
-            How has crime in Chicago evolved over time? How do crime trends and
-            their distribution vary across crime types and neighborhoods?
+          How has crime in Chicago evolved over time? How do crime trends and
+          their distribution vary across crime types and neighborhoods?
         </p>
       </div>
-    
+
       <div class="page-title-image">
-        <img src="clean-data/cover_image.png" alt="Image of Chicago PD"><br>
+        <img src="clean-data/cover_image.png" alt="Image of Chicago PD" /><br />
       </div>
     </header>
 
     <main>
-    <div class="narrative">
-      <p>
-        PLACEHOLDER
-      </p>
-    </div>
-
-    <section id="overall-crime">
-      <h2>
-        1. Count of crime incidents by crime classification over the years
-      </h2>
-
-      <div class="narrative">
-        <!-- <p>
-          Using CLEARMAP classifications, crime incidents are grouped into three
-          broad categories: Violent, Property, and Other.
-        </p>
-        <p>
-          Violent crimes include homicide, sexual assault, robbery, aggravated
-          assault, and aggravated battery. Property crimes include burglary,
-          larceny/theft, motor vehicle theft, and arson. All remaining crime
-          classifications are grouped under Other.
-        </p>
-        <p>
-          Violent crimes account for the smallest share of total incidents but
-          have the greatest severity. Property crimes make up a larger share of
-          incidents, although Other crimes still account for the largest share.
-        </p> -->
-      </div>
-
-      <div class="scrolly" id="scrolly1">
-        <div class="scrolly-chart">
-          <div id="chart1"></div>
+      <section id="overall-crime">
+        <div class="narrative">
+          <h2>
+            How has the number of crime incidents in Chicago changed over time?
+          </h2>
+          <p>
+            We first seek to have a better understanding of Chicago's broad
+            crime trends by analyzing how the number of crime incidents has
+            changed over the past two decades. Breaking the totals down into
+            specific categories also provides insights on potential drivers or
+            deviations from the overarching trend.
+          </p>
         </div>
 
-        <div class="scrolly-story">
-          <div class="story" data-story="1">
-            <div class="story-narrative">
-              <p>
-                Crime has generally declined significantly over the past two
-                decades. However, the number of crime incidents has risen
-                modestly in the years following the pandemic post-2021.
-              </p>
-            </div>
+        <div class="scrolly" id="scrolly1">
+          <div class="scrolly-chart">
+            <div id="chart1"></div>
           </div>
-          <div class="story" data-story="2">
-            <div class="story-narrative">
-              <p>
-                Using CLEARmap<sup>1</sup> classifications, crime incidents are grouped into three
-                broad categories: <strong>Violent</strong>, <strong>Property</strong>, and <strong>Other</strong>.
+
+          <div class="scrolly-story">
+            <div class="story" data-story="1">
+              <div class="story-narrative">
+                <p>
+                  Crime has generally declined significantly over the past two
+                  decades. However, the number of crime incidents has risen
+                  modestly in the years following the pandemic post-2021.
+                </p>
+              </div>
+            </div>
+            <div class="story" data-story="2">
+              <div class="story-narrative">
+                <p>
+                  Using FBI mapping, crime incidents are grouped into three
+                  broad categories: <strong>Violent</strong>,
+                  <strong>Property</strong>, and <strong>Other</strong>.
                 </p>
                 <p>
-                <strong>Violent</strong> crime accounts for the smallest share of total but have the greatest severity, including homicide, sexual assault, robbery, aggravated
-                assault, and aggravated battery. 
+                  <strong>Violent</strong> crime accounts for the smallest share
+                  of total but have the greatest severity, including homicide,
+                  sexual assault, robbery, aggravated assault, and aggravated
+                  battery.
                 </p>
-                <p><strong>Property</strong> crime includes burglary, larceny/theft, motor vehicle theft, and arson.</p>
-                <p>All remaining crime classifications are grouped under <strong>Other<sup>2</sup></strong>.
-                </p>
-                <p class="footnote">
-                    <sup>1</sup>CLEARmap (Citizen Law Enforcement Analysis and Reporting Map) is an interactive public safety application created by the Chicago Police Department to expand awareness of criminal activity in Chicago.
-                </p>
-                <p class="footnote">
-                    <sup>2</sup>Other crime includes ... INSERT CRIME TYPES
-                </p>
-            </div>
-          </div>
-          <div class="story" data-story="3">
-            <div class="story-narrative">
                 <p>
-                <strong>Violent</strong> crime generally followed a similar pattern as the overall trend, declining over the
-                years before rising post-pandemic.</p>
-                <p>However, it remained rather stagnant from 2015 to 2020 and had a more gradual decreaseing pattern pre-pandemic. 
-                <!-- Violent crime
+                  <strong>Property</strong> crime includes burglary,
+                  larceny/theft, motor vehicle theft, and arson.
+                </p>
+                <p>
+                  All remaining crime classifications are grouped under
+                  <strong>Other<sup>2</sup></strong
+                  >.
+                </p>
+                <p class="footnote">
+                  <sup>1</sup> Other crime includes involuntary manslaughter /
+                  reckless homicide with vehicle, simple assault / battery,
+                  forgery and counterfeiting, fraud, embezzlement, stolen
+                  property, vandalism, weapons, prostitution, sex offense, drug
+                  abuse violations, gambling, offenses against family and
+                  children, driving under the influence, liquor laws, disorderly
+                  conduct, and miscellaneous non-index offenses.
+                </p>
+              </div>
+            </div>
+            <div class="story" data-story="3">
+              <div class="story-narrative">
+                <p>
+                  <strong>Violent</strong> crime generally followed a similar
+                  pattern as the overall trend, declining over the years before
+                  rising post-pandemic.
+                </p>
+                <p>
+                  However, it remained rather stagnant from 2015 to 2020 and had
+                  a more gradual decreaseing pattern pre-pandemic.
+                  <!-- Violent crime
                 incidents exceeded property crime incidents in 2021 and 2022,
                 departing from the usual pattern in which property crime often
                 accounts for a larger share than violent crime. -->
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
-          <div class="story" data-story="explore">
-            <div class="story-narrative">
-              <p><strong> Explore the trends: </strong></p>
-              <p>
-                You may click a category in the legend to focus on it, and hover
-                over the stacks to view counts by year.
-              </p>
+            <div class="story" data-story="explore">
+              <div class="story-narrative">
+                <p class="explore-text">Explore the trends</p>
+                <p>
+                  You may click on a category in the legend to focus on it, and
+                  hover over the stacks to view counts by year.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <script type="module">
-        const data = await d3.csv(
-          "clean-data/crimes_summary/summary_classifications.csv",
-        );
-        const margin = { top: 50, bottom: 50, left: 60, right: 90 };
-        const width = 800 - margin.left - margin.right;
-        const height = 400 - margin.top - margin.bottom;
+        <script type="module">
+          const data = await d3.csv(
+            "clean-data/crimes_summary/summary_classifications.csv",
+          );
+          const margin = { top: 50, bottom: 50, left: 60, right: 90 };
+          const width = 800 - margin.left - margin.right;
+          const height = 400 - margin.top - margin.bottom;
 
-        // Create chart and inner container
-        let svg = d3
-          .select("#chart1")
-          .append("svg")
-          .attr("width", 800)
-          .attr("height", 400)
-          .attr("viewBox", "0 0 800 400")
-          .append("g")
-          .attr("transform", `translate(${margin.left},${margin.top})`);
+          // Create chart and inner container
+          let svg = d3
+            .select("#chart1")
+            .append("svg")
+            .attr("width", 800)
+            .attr("height", 400)
+            .attr("viewBox", "0 0 800 400")
+            .append("g")
+            .attr("transform", `translate(${margin.left},${margin.top})`);
 
-        const years = Array.from(new Set(data.map((d) => +d.year))).sort(
-          (a, b) => a - b,
-        );
-        const categories = Array.from(new Set(data.map((d) => d.category)));
+          const years = Array.from(new Set(data.map((d) => +d.year))).sort(
+            (a, b) => a - b,
+          );
+          const categories = Array.from(new Set(data.map((d) => d.category)));
 
-        const rolled = d3.rollup(
-          data,
-          (v) => d3.sum(v, (d) => d.count),
-          (d) => +d.year,
-          (d) => d.category,
-        );
+          const rolled = d3.rollup(
+            data,
+            (v) => d3.sum(v, (d) => d.count),
+            (d) => +d.year,
+            (d) => d.category,
+          );
 
-        // Convert rolled data into a wide-format array, and compute stacks
-        const stackInput = years.map((year) => {
-          const row = { year };
-          categories.forEach((cat) => {
-            row[cat] = rolled.get(year)?.get(cat) || 0;
+          // Convert rolled data into a wide-format array, and compute stacks
+          const stackInput = years.map((year) => {
+            const row = { year };
+            categories.forEach((cat) => {
+              row[cat] = rolled.get(year)?.get(cat) || 0;
+            });
+            return row;
           });
-          return row;
-        });
-        const stackedData = d3.stack().keys(categories)(stackInput);
+          const stackedData = d3.stack().keys(categories)(stackInput);
 
-        // Tag category to each stack within the category, instead of only tagging to the parent
-        stackedData.forEach((layer) =>
-          layer.forEach((d) => (d.key = layer.key)),
-        );
+          // Tag category to each stack within the category, instead of only tagging to the parent
+          stackedData.forEach((layer) =>
+            layer.forEach((d) => (d.key = layer.key)),
+          );
 
-        // Compute yearly totals
-        const yearTotal = stackInput.map((row) => ({
-          year: row.year,
-          total: d3.sum(categories, (c) => row[c]),
-        }));
+          // Compute yearly totals
+          const yearTotal = stackInput.map((row) => ({
+            year: row.year,
+            total: d3.sum(categories, (c) => row[c]),
+          }));
 
-        // Scales
-        const x = d3
-          .scaleBand()
-          .domain(years)
-          .range([0, width])
-          .paddingInner(0.1);
+          // Scales
+          const x = d3
+            .scaleBand()
+            .domain(years)
+            .range([0, width])
+            .paddingInner(0.1);
 
-        const maxY = d3.max(stackedData, (layer) => d3.max(layer, (d) => d[1]));
+          const maxY = d3.max(stackedData, (layer) =>
+            d3.max(layer, (d) => d[1]),
+          );
 
-        const y = d3.scaleLinear().domain([0, maxY]).nice().range([height, 0]);
+          const y = d3
+            .scaleLinear()
+            .domain([0, maxY])
+            .nice()
+            .range([height, 0]);
 
-        // Color scheme
-        const color = d3
-          .scaleOrdinal()
-          .domain(categories)
-          .range(["#686F7A", "#fdb81e", "#005899"]);
+          // Color scheme
+          const color = d3
+            .scaleOrdinal()
+            .domain(categories)
+            .range(["#686F7A", "#fdb81e", "#A40000"]);
 
-        // X-axis
-        const xAxis = d3
-          .axisBottom(x)
-          .tickValues(d3.range(2001, 2026, 5))
-          .tickFormat(d3.format("d"));
+          // X-axis
+          const xAxis = d3
+            .axisBottom(x)
+            .tickValues(d3.range(2001, 2026, 5))
+            .tickFormat(d3.format("d"));
 
-        svg
-          .append("g")
-          .attr("class", "x-axis")
-          .attr("transform", `translate(0, ${height})`)
-          .call(xAxis)
-          .style("font-family", "Gadugi");
+          svg
+            .append("g")
+            .attr("class", "x-axis")
+            .attr("transform", `translate(0, ${height})`)
+            .call(xAxis)
+            .style("font-family", "Gadugi");
 
-        svg
-          .append("text")
-          .attr("class", "axis-title")
-          .attr("x", width / 2)
-          .attr("y", height + 40)
-          .attr("fill", "black")
-          .style("text-anchor", "middle")
-          .style("font-size", "12px")
-          .style("font-weight", "bold")
-          .style("font-family", "Gadugi")
-          .text("Year");
+          svg
+            .append("text")
+            .attr("class", "axis-title")
+            .attr("x", width / 2)
+            .attr("y", height + 40)
+            .attr("fill", "black")
+            .style("text-anchor", "middle")
+            .style("font-size", "12px")
+            .style("font-weight", "bold")
+            .style("font-family", "Gadugi")
+            .text("Year");
 
-        // Y-axis
-        // Store y-axis so so it can be easily redrawn
-        const yAxis = d3
-          .axisLeft(y)
-          .ticks(10)
-          .tickFormat((d) => `${d / 1000}k`);
+          // Y-axis
+          // Store y-axis so so it can be easily redrawn
+          const yAxis = d3
+            .axisLeft(y)
+            .ticks(10)
+            .tickFormat((d) => `${d / 1000}k`);
 
-        const yAxisGroup = svg
-          .append("g")
-          .attr("class", "y-axis")
-          .call(yAxis)
-          .style("font-family", "Gadugi");
+          const yAxisGroup = svg
+            .append("g")
+            .attr("class", "y-axis")
+            .call(yAxis)
+            .style("font-family", "Gadugi");
 
-        svg
-          .append("text")
-          .attr("class", "axis-title")
-          .attr("transform", "rotate(-90)")
-          .attr("x", -height / 2)
-          .attr("y", -40)
-          .style("text-anchor", "middle")
-          .style("font-size", "12px")
-          .style("font-weight", "bold")
-          .style("font-family", "Gadugi")
-          .text("Count of crime incidents");
+          svg
+            .append("text")
+            .attr("class", "axis-title")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -height / 2)
+            .attr("y", -40)
+            .style("text-anchor", "middle")
+            .style("font-size", "12px")
+            .style("font-weight", "bold")
+            .style("font-family", "Gadugi")
+            .text("Count of crime incidents");
 
-        // Chart title -- store chart title so text can be changed based on chart
-        const chartTitle = svg
-          .append("text")
-          .attr("class", "chart-title")
-          .attr("x", -margin.left)
-          .attr("y", -30)
-          .style("font-size", "16px")
-          .style("font-weight", "bold")
-          .style("font-family", "Gadugi")
-          .text("Count of Crime Incidents (2001-2025)");
+          // Chart title -- store chart title so text can be changed based on chart
+          const chartTitle = svg
+            .append("text")
+            .attr("class", "chart-title")
+            .attr("x", -margin.left)
+            .attr("y", -30)
+            .style("font-size", "16px")
+            .style("font-weight", "bold")
+            .style("font-family", "Gadugi")
+            .text("Count of Crime Incidents (2001-2025)");
 
-        // Fixed position for text of counts from hover
-        const countText = svg
-          .append("text")
-          .attr("x", width)
-          .attr("y", 0)
-          .attr("text-anchor", "end")
-          .style("font-size", "13px")
-          .style("font-family", "Gadugi")
-          .style("opacity", 0);
+          // Fixed position for text of counts from hover
+          const countText = svg
+            .append("text")
+            .attr("x", width)
+            .attr("y", 0)
+            .attr("text-anchor", "end")
+            .style("font-size", "13px")
+            .style("font-family", "Gadugi")
+            .style("opacity", 0);
 
-        const format = d3.format(",");
+          const format = d3.format(",");
 
-        // Shows the text of counts, with one category per line
-        function showCount(lines) {
-          countText.text(null); // Clear existing text
-          lines.forEach((line, i) => {
-            const row = countText
-              .append("tspan")
-              .attr("x", width)
-              .attr("dy", i === 0 ? "0em" : "1.25em")
-              .style("font-weight", line.bold ? "bold" : "normal");
+          // Shows the text of counts, with one category per line
+          function showCount(lines) {
+            countText.text(null); // Clear existing text
+            lines.forEach((line, i) => {
+              const row = countText
+                .append("tspan")
+                .attr("x", width)
+                .attr("dy", i === 0 ? "0em" : "1.25em")
+                .style("font-weight", line.bold ? "bold" : "normal");
 
-            // Append colored square symbol before category counts
-            if (line.color)
-              row.append("tspan").style("fill", line.color).text("\u25A0 ");
-            row.append("tspan").text(line.text);
-          });
-          countText.style("opacity", 1);
-        }
+              // Append colored square symbol before category counts
+              if (line.color)
+                row.append("tspan").style("fill", line.color).text("\u25A0 ");
+              row.append("tspan").text(line.text);
+            });
+            countText.style("opacity", 1);
+          }
 
-        // Draw total bars
-        const totalLayer = svg
-          .append("g")
-          .attr("class", "total-layer")
-          .attr("fill", "#b3b3b3");
+          // Draw total bars
+          const totalLayer = svg
+            .append("g")
+            .attr("class", "total-layer")
+            .attr("fill", "#b3b3b3");
 
-        const totalBars = totalLayer
-          .selectAll("rect")
-          .data(yearTotal)
-          .join("rect")
-          .attr("x", (d) => x(d.year))
-          .attr("y", (d) => y(d.total))
-          .attr("height", (d) => height - y(d.total))
-          .attr("width", x.bandwidth())
-          .on("mouseover", function (event, d) {
-            d3.select(this).attr("stroke", "black").attr("stroke-width", 0.8);
-            showCount([
-              { text: `${d.year}` },
-              { text: `Total: ${format(d.total)}`, bold: true },
-            ]);
-          })
-          .on("mouseout", function () {
-            d3.select(this).attr("stroke", null);
-            countText.style("opacity", 0);
-          });
+          const totalBars = totalLayer
+            .selectAll("rect")
+            .data(yearTotal)
+            .join("rect")
+            .attr("x", (d) => x(d.year))
+            .attr("y", (d) => y(d.total))
+            .attr("height", (d) => height - y(d.total))
+            .attr("width", x.bandwidth())
+            .on("mouseover", function (event, d) {
+              d3.select(this).attr("stroke", "black").attr("stroke-width", 0.8);
+              showCount([
+                { text: `${d.year}` },
+                { text: `Total: ${format(d.total)}`, bold: true },
+              ]);
+            })
+            .on("mouseout", function () {
+              d3.select(this).attr("stroke", null);
+              countText.style("opacity", 0);
+            });
 
-        // Draw stacked bars
-        const layers = svg
-          .selectAll(".layer")
-          .data(stackedData)
-          .join("g")
-          .attr("class", "layer")
-          .attr("fill", (d) => color(d.key));
+          // Draw stacked bars
+          const layers = svg
+            .selectAll(".layer")
+            .data(stackedData)
+            .join("g")
+            .attr("class", "layer")
+            .attr("fill", (d) => color(d.key));
 
-        const bars = layers
-          .selectAll("rect")
-          .data((d) => d)
-          .join("rect")
-          .attr("x", (d) => x(d.data.year))
-          .attr("y", (d) => y(d[1])) // Position of the top of the bar
-          .attr("height", (d) => y(d[0]) - y(d[1]))
-          .attr("width", x.bandwidth())
-          .on("mouseover", function (event, d) {
-            const total = d3.sum(categories, (c) => d.data[c]);
-            const categoryCount = d[1] - d[0];
+          const bars = layers
+            .selectAll("rect")
+            .data((d) => d)
+            .join("rect")
+            .attr("x", (d) => x(d.data.year))
+            .attr("y", (d) => y(d[1])) // Position of the top of the bar
+            .attr("height", (d) => y(d[0]) - y(d[1]))
+            .attr("width", x.bandwidth())
+            .on("mouseover", function (event, d) {
+              const total = d3.sum(categories, (c) => d.data[c]);
+              const categoryCount = d[1] - d[0];
 
-            d3.select(this).attr("stroke", "black").attr("stroke-width", 0.8);
+              d3.select(this).attr("stroke", "black").attr("stroke-width", 0.8);
 
-            if (currentView === "stacked") {
+              if (currentView === "stacked") {
                 showCount([
-                { text: `${d.data.year}` },
-                { text: `Total: ${format(total)}`, bold: true },
-                ...categories.toReversed().map((c) => ({
+                  { text: `${d.data.year}` },
+                  { text: `Total: ${format(total)}`, bold: true },
+                  ...categories.toReversed().map((c) => ({
                     text: `${c}: ${format(d.data[c])}`,
                     bold: c === d.key,
                     color: color(c),
-                })),
+                  })),
                 ]);
-            }
-            else {
+              } else {
                 showCount([
-              { text: `${d.data.year}` },
-              { text: `${d.key}: ${format(categoryCount)}`, bold: true, color: color(d.key)}
-            ]);
-            }
-          })
-          .on("mouseout", function () {
-            d3.select(this).attr("stroke", null);
-            countText.style("opacity", 0);
+                  { text: `${d.data.year}` },
+                  {
+                    text: `${d.key}: ${format(categoryCount)}`,
+                    bold: true,
+                    color: color(d.key),
+                  },
+                ]);
+              }
+            })
+            .on("mouseout", function () {
+              d3.select(this).attr("stroke", null);
+              countText.style("opacity", 0);
+            });
+
+          // Legend
+          const legend = svg
+            .append("g")
+            .attr("class", "legend")
+            .attr("transform", `translate(${width + 20}, 0)`);
+
+          legend
+            .append("text")
+            .attr("class", "legend-title")
+            .attr("x", 0)
+            .attr("y", 10)
+            .style("font-size", "12px")
+            .style("font-weight", "bold")
+            .style("font-family", "Gadugi")
+            .text("Category");
+
+          const legendItems = legend
+            .selectAll(".legend-item")
+            .data([...categories].reverse()) // Reorder legend to be in the same order of the stacks
+            .join("g")
+            .attr("class", "legend-item")
+            .attr("transform", (d, i) => `translate(0, ${22 + i * 20})`)
+            .style("cursor", "default");
+
+          // Create legend symbols
+          legendItems
+            .append("rect")
+            .attr("width", 12)
+            .attr("height", 12)
+            .attr("fill", (d) => color(d));
+
+          // Create legend text
+          legendItems
+            .append("text")
+            .attr("x", 18)
+            .attr("y", 10)
+            .style("font-size", "12px")
+            .style("font-family", "Gadugi")
+            .text((d) => d);
+
+          // Switch between different chart views
+          let currentView = "total";
+          const DIM_OPACITY = 0.4;
+          const TRANSITION = 500;
+
+          function setView(view, animate = true) {
+            currentView = view;
+            const t = d3
+              .transition()
+              .duration(animate ? TRANSITION : 0)
+              .ease(d3.easeCubicInOut);
+
+            const viewTotal = view === "total";
+            const focusCat = viewTotal || view === "stacked" ? null : view; // Null for total or stacked charts
+
+            // Y-axis scale (max value is customized based on focusCat)
+            const yMax = focusCat
+              ? d3.max(stackInput, (r) => r[focusCat])
+              : maxY;
+            y.domain([0, yMax]).nice();
+            yAxisGroup.transition(t).call(yAxis);
+
+            // Total bars are visible only in the total view
+            totalLayer.style("pointer-events", viewTotal ? "auto" : "none"); //
+            totalLayer.transition(t).style("opacity", viewTotal ? 1 : 0);
+            totalBars
+              .transition(t)
+              .attr("y", (d) => y(d.total))
+              .attr("height", (d) => height - y(d.total));
+
+            // All stacked layers are shown in stacked view, and only the focus layer in category view
+            const focusLayerVisible = (key) =>
+              !viewTotal && (focusCat === null || key === focusCat);
+            layers.style("pointer-events", (l) =>
+              focusLayerVisible(l.key) ? "auto" : "none",
+            );
+            layers
+              .transition(t)
+              .style("opacity", (l) => (focusLayerVisible(l.key) ? 1 : 0));
+
+            // Shift focus bars to sit on the x-axis, while the others stay stacked but are not visible
+            bars
+              .transition(t)
+              .attr("y", (d) =>
+                d.key === focusCat ? y(d.data[focusCat]) : y(d[1]),
+              )
+              .attr("height", (d) =>
+                d.key === focusCat
+                  ? height - y(d.data[focusCat])
+                  : y(d[0]) - y(d[1]),
+              );
+
+            // Legend is hidden in total view; else non-selected legend entries are dimmed in focus view
+            legend.transition(t).style("opacity", viewTotal ? 0 : 1);
+            legendItems
+              .transition(t)
+              .style("opacity", (c) =>
+                focusCat === null || c === focusCat ? 1 : DIM_OPACITY,
+              );
+
+            // Chart title varies based on focusCat
+            chartTitle.text(
+              focusCat
+                ? `Count of ${focusCat} Crime Incidents in Chicago (2001-2025)`
+                : "Count of Crime Incidents in Chicago (2001-2025)",
+            );
+          }
+
+          // Legend (both cursor and click) is locked if exploreMode = false
+          let exploreMode = false;
+          function setExplore(on) {
+            exploreMode = on;
+            legendItems.style("cursor", on ? "pointer" : "default");
+          }
+
+          legendItems.on("click", function (event, d) {
+            if (!exploreMode) return;
+            // Reset view to stacked bar chart if the category is already selected
+            setView(currentView === d ? "stacked" : d);
           });
 
-        // Legend
-        const legend = svg
-          .append("g")
-          .attr("class", "legend")
-          .attr("transform", `translate(${width + 20}, 0)`);
+          // Default chart shown even before the story begins
+          setView("total", false);
 
-        legend
-          .append("text")
-          .attr("class", "legend-title")
-          .attr("x", 0)
-          .attr("y", 10)
-          .style("font-size", "12px")
-          .style("font-weight", "bold")
-          .style("font-family", "Gadugi")
-          .text("Category");
+          // Scrollytelling
+          const stories = document.querySelectorAll("#scrolly1 .story");
 
-        const legendItems = legend
-          .selectAll(".legend-item")
-          .data([...categories].reverse()) // Reorder legend to be in the same order of the stacks
-          .join("g")
-          .attr("class", "legend-item")
-          .attr("transform", (d, i) => `translate(0, ${22 + i * 20})`)
-          .style("cursor", "default");
+          const storyActions = {
+            1: () => {
+              setView("total");
+              setExplore(false);
+            }, // Total bars without stacks
+            2: () => {
+              setView("stacked");
+              setExplore(false);
+            }, // Stacked bars
+            3: () => {
+              setView("Violent");
+              setExplore(false);
+            }, // Violent bars
+            explore: () => {
+              setView("stacked");
+              setExplore(true);
+            }, // Stacked chart, legend unlocked
+          };
 
-        // Create legend symbols
-        legendItems
-          .append("rect")
-          .attr("width", 12)
-          .attr("height", 12)
-          .attr("fill", (d) => color(d));
-
-        // Create legend text
-        legendItems
-          .append("text")
-          .attr("x", 18)
-          .attr("y", 10)
-          .style("font-size", "12px")
-          .style("font-family", "Gadugi")
-          .text((d) => d);
-
-        // Switch between different chart views
-        let currentView = "total";
-        const DIM_OPACITY = 0.4;
-        const TRANSITION = 500;
-
-        function setView(view, animate = true) {
-          currentView = view;
-          const t = d3
-            .transition()
-            .duration(animate ? TRANSITION : 0)
-            .ease(d3.easeCubicInOut);
-            
-          const viewTotal = view === "total";
-          const focusCat = viewTotal || view === "stacked" ? null : view; // Null for total or stacked charts
-
-          // Y-axis scale (max value is customized based on focusCat)
-          const yMax = focusCat ? d3.max(stackInput, (r) => r[focusCat]) : maxY;
-          y.domain([0, yMax]).nice();
-          yAxisGroup.transition(t).call(yAxis);
-
-          // Total bars are visible only in the total view
-          totalLayer.style("pointer-events", viewTotal ? "auto" : "none"); //
-          totalLayer.transition(t).style("opacity", viewTotal ? 1 : 0);
-          totalBars
-            .transition(t)
-            .attr("y", (d) => y(d.total))
-            .attr("height", (d) => height - y(d.total));
-
-          // All stacked layers are shown in stacked view, and only the focus layer in category view
-          const focusLayerVisible = (key) =>
-            !viewTotal && (focusCat === null || key === focusCat);
-          layers.style("pointer-events", (l) =>
-            focusLayerVisible(l.key) ? "auto" : "none",
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                stories.forEach((s) => s.classList.remove("is-active"));
+                entry.target.classList.add("is-active");
+                storyActions[entry.target.dataset.story]();
+              });
+            },
+            { rootMargin: "-50% 0px -50% 0px" }, // Change occurs when a story crosses the middle of the screen
           );
-          layers
-            .transition(t)
-            .style("opacity", (l) => (focusLayerVisible(l.key) ? 1 : 0));
 
-          // Shift focus bars to sit on the x-axis, while the others stay stacked but are not visible
-          bars
-            .transition(t)
-            .attr("y", (d) =>
-              d.key === focusCat ? y(d.data[focusCat]) : y(d[1]),
-            )
-            .attr("height", (d) =>
-              d.key === focusCat
-                ? height - y(d.data[focusCat])
-                : y(d[0]) - y(d[1]),
-            );
+          stories.forEach((story) => observer.observe(story));
+        </script>
+      </section>
 
-          // Legend is hidden in total view; else non-selected legend entries are dimmed in focus view
-          legend.transition(t).style("opacity", viewTotal ? 0 : 1);
-          legendItems
-            .transition(t)
-            .style("opacity", (c) =>
-              focusCat === null || c === focusCat ? 1 : DIM_OPACITY,
-            );
-
-          // Chart title varies based on focusCat
-          chartTitle.text(
-            focusCat
-              ? `Count of ${focusCat} Crime Incidents in Chicago (2001-2025)`
-              : "Count of Crime Incidents in Chicago (2001-2025)",
-          );
-        }
-
-        // Legend (both cursor and click) is locked if exploreMode = false
-        let exploreMode = false;
-        function setExplore(on) {
-          exploreMode = on;
-          legendItems.style("cursor", on ? "pointer" : "default");
-        }
-
-        legendItems.on("click", function (event, d) {
-          if (!exploreMode) return;
-          // Reset view to stacked bar chart if the category is already selected
-          setView(currentView === d ? "stacked" : d);
-        });
-
-        // Default chart shown even before the story begins
-        setView("total", false);
-
-        // Scrollytelling
-        const stories = document.querySelectorAll("#scrolly1 .story");
-
-        const storyActions = {
-          1: () => {
-            setView("total");
-            setExplore(false);
-          }, // Total bars without stacks
-          2: () => {
-            setView("stacked");
-            setExplore(false);
-          }, // Stacked bars
-          3: () => {
-            setView("Violent");
-            setExplore(false);
-          }, // Violent bars
-          explore: () => {
-            setView("stacked");
-            setExplore(true);
-          }, // Stacked chart, legend unlocked
-        };
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              stories.forEach((s) => s.classList.remove("is-active"));
-              entry.target.classList.add("is-active");
-              storyActions[entry.target.dataset.story]();
-            });
-          },
-          { rootMargin: "-50% 0px -50% 0px" }, // Change occurs when a story crosses the middle of the screen
-        );
-
-        stories.forEach((story) => observer.observe(story));
-      </script>
-    </section>
-
-    <section id="violent-crime">
-      <h2>
-        2. Count of violent crime incidents by violent crime type over the years
-      </h2>
-
-      <div class="narrative">
-        <p>
-          While violent crime has generally declined over the past two decades,
-          this overall trend masks differences across individual crime types.
-          Observing the individual violent crime components reveals how their
-          trajectories differ over time.
-        </p>
-      </div>
-
-      <div class="scrolly" id="scrolly2">
-        <div class="scrolly-chart">
-          <div id="chart2-buttons" class="locked">
-            <button class="chart2-btn" id="chart2-btn1" data-type="total">
-              Total
-            </button>
-            <button class="chart2-btn" id="chart2-btn2" data-type="01A">
-              01A - Homicide
-            </button>
-            <button class="chart2-btn" id="chart2-btn3" data-type="02">
-              02 - Sexual Assault
-            </button>
-            <button class="chart2-btn" id="chart2-btn4" data-type="03">
-              03 - Robbery
-            </button>
-            <button class="chart2-btn" id="chart2-btn5" data-type="04A">
-              04A - Aggravated Assault
-            </button>
-            <button class="chart2-btn" id="chart2-btn6" data-type="04B">
-              04B - Aggravated Battery
-            </button>
-            <button class="chart2-btn" id="chart2-btn7" data-type="share">
-              % Share of Total
-            </button>
-          </div>
-
-          <div id="chart2"></div>
+      <section id="violent-crime">
+        <div class="narrative">
+          <h2>
+            How does each violent crime type contribute to overall violent crime
+            counts?
+          </h2>
+          <p>
+            While the count of violent crime has generally declined over the
+            past two decades, this overall trend masks differences across
+            individual crime types. Observing the individual violent crime
+            components reveals how their trends differ over time.
+          </p>
         </div>
 
-        <div class="scrolly-story">
-          <div class="story" data-story="1">
-            <div class="story-narrative">
-              <!-- <p>
-                The count of <strong>total violent crime incidents</strong> has
-                steadily decreased over the past 25 years, with a slight uptick
-                post-Covid after 2021.
-              </p> -->
-              <p>PLACEHOLDER</p>
+        <div class="scrolly" id="scrolly2">
+          <div class="scrolly-chart">
+            <div id="chart2-buttons" class="locked">
+              <button class="chart2-btn" id="chart2-btn1" data-type="total">
+                Total
+              </button>
+              <button class="chart2-btn" id="chart2-btn2" data-type="01A">
+                01A - Homicide
+              </button>
+              <button class="chart2-btn" id="chart2-btn3" data-type="02">
+                02 - Sexual Assault
+              </button>
+              <button class="chart2-btn" id="chart2-btn4" data-type="03">
+                03 - Robbery
+              </button>
+              <button class="chart2-btn" id="chart2-btn5" data-type="04A">
+                04A - Aggravated Assault
+              </button>
+              <button class="chart2-btn" id="chart2-btn6" data-type="04B">
+                04B - Aggravated Battery
+              </button>
+              <button class="chart2-btn" id="chart2-btn7" data-type="share">
+                % Share of Total
+              </button>
             </div>
+
+            <div id="chart2"></div>
           </div>
-          <div class="story" data-story="2">
-            <div class="story-narrative">
-              <p>
-                <strong>Aggravated battery</strong> broadly mirrors the overall
-                trend in violent crime, as it makes up a substantial share of
-                violent crime incidents. Its decline over the years contributes
-                significantly to the long-term reduction in violent crime.
-              </p>
+
+          <div class="scrolly-story">
+            <div class="story" data-story="1">
+              <div class="story-narrative">
+                <p>
+                  <strong>Aggravated Battery</strong> and
+                  <strong>Aggravated Assault</strong> have consistently
+                  accounted for the largest share of violent crime incidents
+                  over the past two decades.
+                </p>
+                <p>
+                  <strong>Homicide</strong>, on the other hand, has historically
+                  made up a relatively small portion of overall violent crimes.
+                  Its share remained rather stable through the late-2010s before
+                  a sudden surge in 2020, and subsequently tapering to pre-2020
+                  levels after 2022.
+                </p>
+              </div>
             </div>
-          </div>
-          <div class="story" data-story="3">
-            <div class="story-narrative">
-              <p>
-                <strong>Aggravated assault</strong> also follows a similar
-                downward trend, reinforcing the broader decline in violent crime
-                over the past two decades as it also accounts for a substantial
-                share of violent crime incidents.
-              </p>
+            <div class="story" data-story="2">
+              <div class="story-narrative">
+                <p>
+                  <strong>Aggravated Battery</strong> broadly mirrors the
+                  overall decreasing trend in violent crime as it accounts for a
+                  substantial share of violent crime incidents, contributing
+                  significantly to the long-term reduction in violent crime.
+                </p>
+              </div>
             </div>
-          </div>
-          <div class="story" data-story="4">
-            <div class="story-narrative">
-              <p>
-                Unlike other violent crime categories,
-                <strong>homicide</strong> has followed a more uneven trajectory
-                over the past two decades. Homicide counts declined
-                substantially in the early 2000s and were rather stable through
-                the mid-2010s, before fluctuating considerably and rising
-                sharply around 2020. Counts have declined since 2022, but its
-                long-term trend remains relatively volatile.
-              </p>
+            <div class="story" data-story="3">
+              <div class="story-narrative">
+                <p>
+                  <strong>Aggravated Assault</strong> also follows a similar
+                  downward trend, reinforcing the broader decline in violent
+                  crime over the past two decades.
+                </p>
+              </div>
             </div>
-          </div>
-          <!-- End of story: Reset to total chart -->
-          <div class="story" data-story="explore">
-            <div class="story-narrative">
-              <p><strong> Explore the trends: </strong></p>
-              <p>
-                You may click the buttons above the chart to explore each
-                violent crime type, and hover over the line to view counts by
-                year.
-              </p>
+            <div class="story" data-story="4">
+              <div class="story-narrative">
+                <p>
+                  Unlike other violent crime categories,
+                  <strong>Homicide</strong> has followed a more uneven
+                  trajectory over the past two decades.
+                </p>
+                <p>
+                  Homicide counts declined substantially in the early 2000s and
+                  were rather stable through the mid-2010s, before fluctuating
+                  considerably and rising sharply around 2020. Counts have
+                  declined since 2022, but its long-term trend seems to be
+                  relatively volatile.
+                </p>
+              </div>
+            </div>
+            <!-- End of story: Reset to total chart -->
+            <div class="story" data-story="explore">
+              <div class="story-narrative">
+                <p class="explore-text">Explore the trends</p>
+                <p>
+                  You may click on the buttons above the chart to explore each
+                  violent crime type, as well as the total counts and % share of
+                  total, and hover over the line to view the figures by year.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <script type="module">
-        // Load data
-        const data = await d3.csv(
-          "clean-data/crimes_summary/summary_fbi_code.csv",
-        );
+        <script type="module">
+          // Load data
+          const data = await d3.csv(
+            "clean-data/crimes_summary/summary_fbi_code.csv",
+          );
 
-        // Color for each type (used in line charts and share chart)
-        const typeColors = {
-          // RELOOK AT COLORS !!!!!!!!!!!!!!!!
-          total: "#000000",
-          "01A": "#D55E00",
-          "02": "#CC79A7",
-          "03": "#009E73",
-          "04A": "#0072B2",
-          "04B": "#E69F00",
-        };
+          // Color for each type (used in line charts and share chart)
+          const typeColors = {
+            total: "#4D4D4D",
+            "01A": "#A40000",
+            "02": "#1CA4DA",
+            "03": "#005899",
+            "04A": "#298C8C",
+            "04B": "#F1A226",
+          };
 
-        // Order of types in share chart and corresponding legend labels
-        const shareTypes = ["01A", "02", "03", "04A", "04B"];
-        const legendLabels = {
-          "01A": "01A - Homicide",
-          "02": "02 - Sexual Assault",
-          "03": "03 - Robbery",
-          "04A": "04A - Aggravated Assault",
-          "04B": "04B - Aggravated Battery",
-        };
-
-        function violentCrimeType(data, crimeType) {
-          const titleMapping = {
-            total: "Total Violent",
+          // Order of types in share chart and corresponding legend labels
+          const shareTypes = ["01A", "02", "03", "04A", "04B"];
+          const legendLabels = {
             "01A": "01A - Homicide",
             "02": "02 - Sexual Assault",
             "03": "03 - Robbery",
@@ -656,683 +666,702 @@
             "04B": "04B - Aggravated Battery",
           };
 
-          const isShare = crimeType === "share";
+          function violentCrimeType(data, crimeType) {
+            const titleMapping = {
+              total: "Total Violent",
+              "01A": "01A - Homicide",
+              "02": "02 - Sexual Assault",
+              "03": "03 - Robbery",
+              "04A": "04A - Aggravated Assault",
+              "04B": "04B - Aggravated Battery",
+            };
 
-          // Filter data for category "Violent"
-          let filteredData = data.filter((d) => d.category === "Violent");
+            const isShare = crimeType === "share";
 
-          // Group and aggregate if crimeType is "total", otherwise filter by fbi_code
-          function getCounts(type) {
-            if (type === "total") {
-              const rolled = d3.rollup(
+            // Filter data for category "Violent"
+            let filteredData = data.filter((d) => d.category === "Violent");
+
+            // Group and aggregate if crimeType is "total", otherwise filter by fbi_code
+            function getCounts(type) {
+              if (type === "total") {
+                const rolled = d3.rollup(
+                  filteredData,
+                  (v) => d3.sum(v, (d) => d.count),
+                  (d) => d.year,
+                );
+                return Array.from(rolled, ([year, count]) => ({
+                  year: +year,
+                  count,
+                })).sort((a, b) => d3.ascending(a.year, b.year));
+              }
+              return filteredData
+                .filter((d) => d.fbi_code === type)
+                .map((d) => ({ year: +d.year, count: +d.count }))
+                .sort((a, b) => d3.ascending(a.year, b.year));
+            }
+
+            // Chart lines data
+            let series;
+            if (isShare) {
+              const counts = d3.rollup(
                 filteredData,
                 (v) => d3.sum(v, (d) => d.count),
-                (d) => d.year,
+                (d) => +d.year,
+                (d) => d.fbi_code,
               );
-              return Array.from(rolled, ([year, count]) => ({
-                year: +year,
-                count,
-              })).sort((a, b) => d3.ascending(a.year, b.year));
+              const yearList = [...counts.keys()].sort(d3.ascending);
+              series = shareTypes.map((type) => ({
+                type,
+                values: yearList.map((year) => {
+                  const row = counts.get(year);
+                  return {
+                    year,
+                    count: (row.get(type) || 0) / d3.sum(row.values()),
+                  }; // Get counts as a % of total
+                }),
+              }));
+            } else {
+              series = [{ type: crimeType, values: getCounts(crimeType) }];
             }
-            return filteredData
-              .filter((d) => d.fbi_code === type)
-              .map((d) => ({ year: +d.year, count: +d.count }))
-              .sort((a, b) => d3.ascending(a.year, b.year));
-          }
 
-          // Chart lines data
-          let series;
-          if (isShare) {
-            const counts = d3.rollup(
-              filteredData,
-              (v) => d3.sum(v, (d) => d.count),
-              (d) => +d.year,
-              (d) => d.fbi_code,
-            );
-            const yearList = [...counts.keys()].sort(d3.ascending);
-            series = shareTypes.map((type) => ({
-              type,
-              values: yearList.map((year) => {
-                const row = counts.get(year);
-                return {
-                  year,
-                  count: (row.get(type) || 0) / d3.sum(row.values()),
-                }; // Get counts as a % of total
-              }),
-            }));
-          } else {
-            series = [{ type: crimeType, values: getCounts(crimeType) }];
-          }
+            // Dimensions
+            const margin = { top: 75, right: 20, bottom: 50, left: 75 };
+            const width = 800 - margin.left - margin.right;
+            const height = 400 - margin.top - margin.bottom;
 
-          // Dimensions
-          const margin = { top: 75, right: 20, bottom: 50, left: 75 };
-          const width = 800 - margin.left - margin.right;
-          const height = 400 - margin.top - margin.bottom;
-
-          // Create chart and inner container
-          const svg = d3
-            .select("#chart2")
-            .append("svg")
-            .attr("width", 800)
-            .attr("height", 400)
-            .attr("viewBox", "0 0 800 400")
-            .style("font-family", "Gadugi, sans-serif")
-            .append("g")
-            .attr("transform", `translate(${margin.left},${margin.top})`);
-
-          // Fixed position for text of counts from hover
-          const countText = svg
-            .append("text")
-            .attr("x", width)
-            .attr("y", -45)
-            .attr("text-anchor", "end")
-            .style("font-size", "13px")
-            .style("font-family", "Gadugi")
-            .style("opacity", 0);
-
-          // Scales
-          const x = d3
-            .scalePoint()
-            .domain(series[0].values.map((d) => d.year))
-            .range([0, width]);
-
-          const yMax = isShare
-            ? 0.45
-            : d3.max(series, (s) => d3.max(s.values, (d) => d.count));
-          const y = d3
-            .scaleLinear()
-            .domain([0, yMax])
-            .nice()
-            .range([height, 0]);
-
-          // Axes
-          const xAxis = d3
-            .axisBottom(x)
-            .tickValues(d3.range(2001, 2026, 5))
-            .tickFormat(d3.format("d"));
-
-          const yAxis = d3
-            .axisLeft(y)
-            .ticks(5)
-            .tickFormat(isShare ? d3.format(".0%") : d3.format(","));
-
-          // X-axis
-          svg
-            .append("g")
-            .attr("transform", `translate(0,${height})`)
-            .call(xAxis)
-            .selectAll("text")
-            .style("font-size", "12px")
-            .style("font-family", "Gadugi");
-
-          // Y-axis
-          svg
-            .append("g")
-            .call(yAxis)
-            .selectAll("text")
-            .style("font-family", "Gadugi");
-
-          // X-axis title
-          svg
-            .append("text")
-            .attr("x", width / 2)
-            .attr("y", height + 40)
-            .attr("text-anchor", "middle")
-            .style("font-size", "12px")
-            .style("font-weight", "bold")
-            .style("font-family", "Gadugi")
-            .text("Year");
-
-          // Y-axis title
-          svg
-            .append("text")
-            .attr("transform", "rotate(-90)")
-            .attr("x", -height / 2)
-            .attr("y", -55)
-            .attr("text-anchor", "middle")
-            .style("font-size", "12px")
-            .style("font-weight", "bold")
-            .style("font-family", "Gadugi")
-            .text("Count of crime incidents");
-
-          // Chart title
-          svg
-            .append("text")
-            .attr("x", -40)
-            .attr("y", -45)
-            .style("font-size", "16px")
-            .style("font-weight", "bold")
-            .style("font-family", "Gadugi")
-            .text(
-              isShare
-                ? "Share of Violent Crime Incidents by Type (2001-2025)"
-                : `Count of ${titleMapping[crimeType]} Crime Incidents (2001-2025)`,
-            );
-
-          // Legend for share chart
-          if (isShare) {
-            const legend = svg
+            // Create chart and inner container
+            const svg = d3
+              .select("#chart2")
+              .append("svg")
+              .attr("width", 800)
+              .attr("height", 400)
+              .attr("viewBox", "0 0 800 400")
+              .style("font-family", "Gadugi, sans-serif")
               .append("g")
-              .attr("transform", "translate(-40, -22)");
-            let xPosition = 0;
-            series.forEach((s) => {
-              const item = legend
+              .attr("transform", `translate(${margin.left},${margin.top})`);
+
+            // Fixed position for text of counts from hover
+            const countText = svg
+              .append("text")
+              .attr("x", width)
+              .attr("y", -45)
+              .attr("text-anchor", "end")
+              .style("font-size", "13px")
+              .style("font-family", "Gadugi")
+              .style("opacity", 0);
+
+            // Scales
+            const x = d3
+              .scalePoint()
+              .domain(series[0].values.map((d) => d.year))
+              .range([0, width]);
+
+            const yMax = isShare
+              ? 0.45
+              : d3.max(series, (s) => d3.max(s.values, (d) => d.count));
+            const y = d3
+              .scaleLinear()
+              .domain([0, yMax])
+              .nice()
+              .range([height, 0]);
+
+            // Axes
+            const xAxis = d3
+              .axisBottom(x)
+              .tickValues(d3.range(2001, 2026, 5))
+              .tickFormat(d3.format("d"));
+
+            const yAxis = d3
+              .axisLeft(y)
+              .ticks(5)
+              .tickFormat(isShare ? d3.format(".0%") : d3.format(","));
+
+            // X-axis
+            svg
+              .append("g")
+              .attr("transform", `translate(0,${height})`)
+              .call(xAxis)
+              .selectAll("text")
+              .style("font-size", "12px")
+              .style("font-family", "Gadugi");
+
+            // Y-axis
+            svg
+              .append("g")
+              .call(yAxis)
+              .selectAll("text")
+              .style("font-family", "Gadugi");
+
+            // X-axis title
+            svg
+              .append("text")
+              .attr("x", width / 2)
+              .attr("y", height + 40)
+              .attr("text-anchor", "middle")
+              .style("font-size", "12px")
+              .style("font-weight", "bold")
+              .style("font-family", "Gadugi")
+              .text("Year");
+
+            // Y-axis title
+            svg
+              .append("text")
+              .attr("transform", "rotate(-90)")
+              .attr("x", -height / 2)
+              .attr("y", -55)
+              .attr("text-anchor", "middle")
+              .style("font-size", "12px")
+              .style("font-weight", "bold")
+              .style("font-family", "Gadugi")
+              .text("Count of crime incidents");
+
+            // Chart title
+            svg
+              .append("text")
+              .attr("x", -40)
+              .attr("y", -45)
+              .style("font-size", "16px")
+              .style("font-weight", "bold")
+              .style("font-family", "Gadugi")
+              .text(
+                isShare
+                  ? "Share of Violent Crime Incidents by Type (2001-2025)"
+                  : `Count of ${titleMapping[crimeType]} Crime Incidents (2001-2025)`,
+              );
+
+            // Legend for share chart
+            if (isShare) {
+              const legend = svg
                 .append("g")
-                .attr("transform", `translate(${xPosition}, 0)`);
-              item
-                .append("rect")
-                .attr("y", 4)
-                .attr("width", 14)
-                .attr("height", 2)
-                .attr("fill", typeColors[s.type]); // Create legend symbols
-              const label = item // Create legend text
-                .append("text")
-                .attr("x", 20)
-                .attr("y", 9)
-                .style("font-size", "11px")
-                .style("font-family", "Gadugi")
-                .text(legendLabels[s.type]);
-              xPosition += 20 + label.node().getComputedTextLength() + 20; // Dynamic position to create even spacing between labels
+                .attr("transform", "translate(-40, -22)");
+              let xPosition = 0;
+              series.forEach((s) => {
+                const item = legend
+                  .append("g")
+                  .attr("transform", `translate(${xPosition}, 0)`);
+                item
+                  .append("rect")
+                  .attr("y", 4)
+                  .attr("width", 14)
+                  .attr("height", 2)
+                  .attr("fill", typeColors[s.type]); // Create legend symbols
+                const label = item // Create legend text
+                  .append("text")
+                  .attr("x", 20)
+                  .attr("y", 9)
+                  .style("font-size", "11px")
+                  .style("font-family", "Gadugi")
+                  .text(legendLabels[s.type]);
+                xPosition += 20 + label.node().getComputedTextLength() + 20; // Dynamic position to create even spacing between labels
+              });
+            }
+
+            // Draw lines
+            const line = d3
+              .line()
+              .x((d) => x(d.year))
+              .y((d) => y(d.count));
+
+            series.forEach((s) => {
+              svg
+                .append("path")
+                .datum(s.values)
+                .attr("fill", "none")
+                .attr("stroke", typeColors[s.type])
+                .attr("stroke-width", 3)
+                .attr("d", line);
+            });
+
+            // Add text to indicate year and counts of hover in the fixed position (specified earlier)
+            series.forEach((s) => {
+              svg
+                .append("g")
+                .selectAll("circle")
+                .data(s.values)
+                .join("circle")
+                .attr("class", "hover")
+                .attr("cx", (d) => x(d.year))
+                .attr("cy", (d) => y(d.count))
+                .attr("r", 5)
+                .attr("fill", typeColors[s.type])
+                .style("opacity", 0)
+                .on("mouseover", function (event, d) {
+                  d3.select(this).style("opacity", 1);
+                  countText
+                    .text(
+                      isShare
+                        ? `Year: ${d.year} | ${legendLabels[s.type]}: ${d3.format(".1%")(d.count)}`
+                        : `Year: ${d.year} | Count: ${d3.format(",")(d.count)}`,
+                    )
+                    .style("opacity", 1);
+                })
+                .on("mouseout", function () {
+                  d3.select(this).style("opacity", 0);
+                  countText.style("opacity", 0);
+                });
             });
           }
 
-          // Draw lines
-          const line = d3
-            .line()
-            .x((d) => x(d.year))
-            .y((d) => y(d.count));
-
-          series.forEach((s) => {
-            svg
-              .append("path")
-              .datum(s.values)
-              .attr("fill", "none")
-              .attr("stroke", typeColors[s.type])
-              .attr("stroke-width", 3)
-              .attr("d", line);
-          });
-
-          // Add text to indicate year and counts of hover in the fixed position (specified earlier)
-          series.forEach((s) => {
-            svg
-              .append("g")
-              .selectAll("circle")
-              .data(s.values)
-              .join("circle")
-              .attr("class", "hover")
-              .attr("cx", (d) => x(d.year))
-              .attr("cy", (d) => y(d.count))
-              .attr("r", 5)
-              .attr("fill", typeColors[s.type])
-              .style("opacity", 0)
-              .on("mouseover", function (event, d) {
-                d3.select(this).style("opacity", 1);
-                countText
-                  .text(
-                    isShare
-                      ? `Year: ${d.year} | ${legendLabels[s.type]}: ${d3.format(".1%")(d.count)}`
-                      : `Year: ${d.year} | Count: ${d3.format(",")(d.count)}`,
-                  )
-                  .style("opacity", 1);
-              })
-              .on("mouseout", function () {
-                d3.select(this).style("opacity", 0);
-                countText.style("opacity", 0);
-              });
-          });
-        }
-
-        // Display chart of the specific crime type
-        function showChart(crimeType) {
-          // Clear existing chart
-          d3.select("#chart2").html("");
+          // Display chart of the specific crime type
+          function showChart(crimeType) {
+            // Clear existing chart
+            d3.select("#chart2").html("");
 
             // Highlight button for the chart of the specific type
             d3.selectAll(".chart2-btn").classed("active", function () {
-                return d3.select(this).attr("data-type") === crimeType;
+              return d3.select(this).attr("data-type") === crimeType;
             });
-                    
-          // Draw chart
-          violentCrimeType(data, crimeType);
-        }
 
-        // Default chart shown even before the story begins
-        showChart("share");
-
-        // Buttons are locked during scrolly stories and unlocked only in "explore" mode
-        let exploreMode = false;
-        function setExplore(on) {
-          exploreMode = on;
-          d3.select("#chart2-buttons").style("display", on ? "" : "none");
-        }
-
-        // Clicks are ignored unless in explore mode
-        d3.selectAll(".chart2-btn").on("click", function () {
-          if (!exploreMode) return;
-          showChart(d3.select(this).attr("data-type"));
-        });
-
-        // Scrollytelling
-        const stories = document.querySelectorAll("#scrolly2 .story");
-
-        const storyActions = {
-          1: () => {
-            setExplore(false);
-            showChart("share");
-          },
-          2: () => {
-            setExplore(false);
-            showChart("04B");
-          },
-          3: () => {
-            setExplore(false);
-            showChart("04A");
-          },
-          4: () => {
-            setExplore(false);
-            showChart("01A");
-          },
-          explore: () => {
-            setExplore(true);
-            showChart("total");
-          },
-        };
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              stories.forEach((s) => s.classList.remove("is-active"));
-              entry.target.classList.add("is-active");
-              storyActions[entry.target.dataset.story]();
-            });
-          },
-          { rootMargin: "-50% 0px -50% 0px" }, // Change occurs when a story crosses the middle of the screen
-        );
-
-        stories.forEach((story) => observer.observe(story));
-      </script>
-    </section>
-
-    <section id="interactive-map">
-      <h2>3. Distribution of crime across geographic areas</h2>
-
-      <div class="narrative">
-        <p>
-          While overall crime counts provide an overview of how crime has
-          evolved over time, they do not reveal the distribution of crime across
-          Chicago's neighborhoods. Crime patterns may vary substantially across
-          geographic areas, with some neighborhoods experiencing relatively
-          higher numbers and specific types of incidents compared to others.
-        </p>
-        <p>
-          Use the filters on the map to explore how crime incidents are
-          distributed across Chicago, and how these patterns vary by crime type
-          and year.
-        </p>
-      </div>
-
-      <div id="controls">
-        <label>
-          Year: <strong id="year-label">2025</strong>
-          <input type="range" id="year" />
-        </label>
-        <button id="autoplay" type="button">Play</button>
-        <button id="reset-year">Reset year to 2025</button>
-        <label>
-          <strong>Primary type</strong>
-          <select id="primary"></select>
-        </label>
-        <label>
-          <strong>Secondary type</strong>
-          <select id="secondary"></select>
-        </label>
-        <button id="zoom-fit">Reset map zoom</button>
-      </div>
-
-      <div id="info">Hover over a neighborhood</div>
-
-      <div id="map-wrap">
-        <div id="map-goes-here"></div>
-        <div id="legend">
-          <div style="margin-bottom: 4px">
-            <strong>Number of incidents</strong>
-          </div>
-          <div id="legend-bar"></div>
-          <div id="legend-labels">
-            <span id="lg-max"></span><span id="lg-min"></span>
-          </div>
-          <div id="legend-nodata"><span></span>No data</div>
-        </div>
-      </div>
-
-      <script src="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.js"></script>
-      <script>
-        const NBHD_GEOJSON = "chicago_neighborhoods.geojson";
-        const SUMMARY_JSON = "summary_choropleth.json";
-        const GEO_KEY = "pri_neigh"; // Neighborhood key in geojson that matches nbhd_id
-        const DEFAULTS = { year: 2025, primary: "Homicide" };
-
-        const style = {
-          version: 8,
-          sources: {
-            "raster-tiles": {
-              type: "raster",
-              tiles: [
-                "https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}@2x.png",
-              ],
-              tileSize: 256,
-              attribution:
-                '&copy; <a href="https://stadiamaps.com/attribution/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
-            },
-          },
-          layers: [
-            {
-              id: "simple-tiles",
-              type: "raster",
-              source: "raster-tiles",
-              minzoom: 0,
-              maxzoom: 22,
-            },
-          ],
-        };
-
-        const map = new maplibregl.Map({
-          container: "map-goes-here",
-          center: [-87.6298, 41.8781],
-          zoom: 9.5,
-          style,
-        });
-        map.addControl(new maplibregl.NavigationControl(), "top-left");
-
-        const NO_DATA = "#d9d9d9";
-        const color = (t) => d3.interpolateBlues(0.1 + 0.9 * t); // Remap colors to distinguish the lightest colors from missing values
-
-        let geo, rows;
-        const el = {
-          year: document.getElementById("year"),
-          yearLabel: document.getElementById("year-label"),
-          primary: document.getElementById("primary"),
-          secondary: document.getElementById("secondary"),
-          info: document.getElementById("info"),
-        };
-
-        // Fill select dropdown with options
-        function fillSelect(select, values, selected, allLabel) {
-          select.innerHTML = "";
-          if (allLabel) select.add(new Option(allLabel, ""));
-          values.forEach((v) => select.add(new Option(v, v)));
-          select.value = values.includes(selected) ? selected : "";
-        }
-
-        // Update secondary dropdown options based on the chosen primary type
-        function updateSecondaryOptions() {
-          const opts = [
-            ...new Set(
-              rows
-                .filter((r) => r.primary_type === el.primary.value)
-                .map((r) => r.secondary_type),
-            ),
-          ].sort();
-          fillSelect(el.secondary, opts, el.secondary.value, "All");
-        }
-
-        // Filter based on dropdown values and sum counts by neighborhood for the given year
-        function aggregate() {
-          const year = +el.year.value;
-          const p = el.primary.value;
-          const s = el.secondary.value;
-          const counts = new Map();
-          for (const r of rows) {
-            if (r.year !== year || r.primary_type !== p) continue;
-            if (s && r.secondary_type !== s) continue; // Filter only if a secondary type is selected
-            counts.set(r.nbhd_id, (counts.get(r.nbhd_id) || 0) + r.count); // Add count to neighborhood's running total
+            // Draw chart
+            violentCrimeType(data, crimeType);
           }
-          return counts;
-        }
 
-        // Obtain the highest count across all years and neighborhoods for the selected primary and secondary type
-        function maxAcrossYears() {
-          const p = el.primary.value;
-          const s = el.secondary.value;
-          const totals = new Map();
-          for (const r of rows) {
-            if (r.primary_type !== p) continue;
-            if (s && r.secondary_type !== s) continue;
-            const key = `${r.year}${r.nbhd_id}`;
-            totals.set(key, (totals.get(key) || 0) + r.count);
+          // Default chart shown even before the story begins
+          showChart("share");
+
+          // Buttons are locked during scrolly stories and unlocked only in "explore" mode
+          let exploreMode = false;
+          function setExplore(on) {
+            exploreMode = on;
+            d3.select("#chart2-buttons").style("display", on ? "" : "none");
           }
-          return d3.max(totals.values()) || 0;
-        }
 
-        // Recompute highest count only if the primary and secondary type selections change
-        let currentKey = null;
-        let currentMax = 0;
-
-        function getMaxCount() {
-          const key = `${el.primary.value}${el.secondary.value}`;
-          if (key !== currentKey) {
-            currentKey = key;
-            currentMax = maxAcrossYears();
-          }
-          return currentMax;
-        }
-
-        // Recolor map and legend after control changes
-        function update() {
-          el.yearLabel.textContent = el.year.value;
-          const counts = aggregate();
-          const max = getMaxCount(); // Get largest count across all years for the selected crime
-          const scale = d3.scaleSequential(color).domain([0, max || 1]); // Map counts onto color
-
-          // Neighborhoods without rows get NO_DATA color
-          geo.features.forEach((f) => {
-            const c = counts.get(f.properties[GEO_KEY]);
-            f.properties.count = c ?? null;
-            f.properties.fill = c == null ? NO_DATA : scale(c);
+          // Clicks are ignored unless in explore mode
+          d3.selectAll(".chart2-btn").on("click", function () {
+            if (!exploreMode) return;
+            showChart(d3.select(this).attr("data-type"));
           });
-          map.getSource("nbhds").setData(geo);
 
-          // Legend color gradient
-          const stops = d3
-            .range(0, 1.01, 0.1)
-            .map((t) => color(t))
-            .reverse();
-          document.getElementById("legend-bar").style.background =
-            `linear-gradient(${stops.join(",")})`;
-          document.getElementById("lg-max").textContent = max;
-          document.getElementById("lg-min").textContent = 0;
-        }
+          // Scrollytelling
+          const stories = document.querySelectorAll("#scrolly2 .story");
 
-        // Fit map to Chicago neighborhoods
-        function fitChicago(animate = true) {
-          if (!geo) return;
-          const bounds = new maplibregl.LngLatBounds();
-          geo.features.forEach((f) => {
-            const points = f.geometry.coordinates.flat(
-              f.geometry.type === "MultiPolygon" ? 2 : 1,
-            );
-            points.forEach((c) => bounds.extend(c));
-          });
-          map.fitBounds(bounds, { padding: 20, animate });
-        }
+          const storyActions = {
+            1: () => {
+              setExplore(false);
+              showChart("share");
+            },
+            2: () => {
+              setExplore(false);
+              showChart("04B");
+            },
+            3: () => {
+              setExplore(false);
+              showChart("04A");
+            },
+            4: () => {
+              setExplore(false);
+              showChart("01A");
+            },
+            explore: () => {
+              setExplore(true);
+              showChart("total");
+            },
+          };
 
-        map.on("load", async () => {
-          [geo, rows] = await Promise.all([
-            d3.json(NBHD_GEOJSON),
-            d3.json(SUMMARY_JSON),
-          ]);
-
-          // Initialize controls from dataset
-          const years = [...new Set(rows.map((r) => r.year))].sort(
-            (a, b) => a - b,
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                stories.forEach((s) => s.classList.remove("is-active"));
+                entry.target.classList.add("is-active");
+                storyActions[entry.target.dataset.story]();
+              });
+            },
+            { rootMargin: "-50% 0px -50% 0px" }, // Change occurs when a story crosses the middle of the screen
           );
-          el.year.min = years[0];
-          el.year.max = years[years.length - 1];
-          el.year.step = 1;
-          el.year.value = DEFAULTS.year; // Set year value to default
 
-          const primaries = [
-            ...new Set(rows.map((r) => r.primary_type)),
-          ].sort();
-          fillSelect(el.primary, primaries, DEFAULTS.primary);
-          if (!el.primary.value) el.primary.value = primaries[0];
-          updateSecondaryOptions();
+          stories.forEach((story) => observer.observe(story));
+        </script>
+      </section>
 
-          map.addSource("nbhds", {
-            type: "geojson",
-            data: geo,
-            promoteId: GEO_KEY,
-          });
-          map.addLayer({
-            id: "nbhd-fill",
-            type: "fill",
-            source: "nbhds",
-            paint: { "fill-color": ["get", "fill"], "fill-opacity": 0.8 },
-          });
-          map.addLayer({
-            id: "nbhd-line",
-            type: "line",
-            source: "nbhds",
-            paint: {
-              "line-color": "#000",
-              "line-width": [
-                "case",
-                ["boolean", ["feature-state", "hover"], false], // Thicker outline when hovering over a neighborhood
-                2,
-                0.5,
-              ],
+      <section id="interactive-map">
+        <div class="narrative">
+          <h2>
+            How are crime counts distributed across neighborhoods in Chicago?
+          </h2>
+          <p>
+            While crime counts provide an overview of how crime has evolved over
+            time, they do not reveal the distribution of crime across
+            neighborhoods. Crime patterns may vary substantially across
+            geographic areas, with some neighborhoods experiencing relatively
+            higher numbers and specific types of incidents compared to others.
+          </p>
+          <p>
+            Use the filters on the map to explore how crime incidents are
+            distributed across Chicago, and how these patterns vary by crime
+            type and year.
+          </p>
+        </div>
+
+        <div id="controls">
+          <label>
+            <span>Year: <strong id="year-label">2025</strong></span>
+            <input type="range" id="year" />
+          </label>
+          <button id="autoplay" type="button">Play</button>
+          <button id="reset-year">Reset year to 2025</button>
+          <label>
+            <strong>Primary type</strong>
+            <select id="primary"></select>
+          </label>
+          <label>
+            <strong>Secondary type</strong>
+            <select id="secondary"></select>
+          </label>
+          <button id="zoom-fit">Reset map zoom</button>
+        </div>
+
+        <div id="info">Hover over a neighborhood</div>
+
+        <div id="map-wrap">
+          <div id="map-goes-here"></div>
+          <div id="legend">
+            <div style="margin-bottom: 4px">
+              <strong>Number of incidents</strong>
+            </div>
+            <div id="legend-bar"></div>
+            <div id="legend-labels">
+              <span id="lg-max"></span><span id="lg-min"></span>
+            </div>
+            <div id="legend-nodata"><span></span>No data</div>
+          </div>
+        </div>
+
+        <script src="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.js"></script>
+        <script>
+          const NBHD_GEOJSON = "chicago_neighborhoods.geojson";
+          const SUMMARY_JSON = "summary_choropleth.json";
+          const GEO_KEY = "pri_neigh"; // Neighborhood key in geojson that matches nbhd_id
+          const DEFAULTS = { year: 2025, primary: "Homicide" };
+
+          const style = {
+            version: 8,
+            sources: {
+              "raster-tiles": {
+                type: "raster",
+                tiles: [
+                  "https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}@2x.png",
+                ],
+                tileSize: 256,
+                attribution:
+                  '&copy; <a href="https://stadiamaps.com/attribution/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
+              },
             },
+            layers: [
+              {
+                id: "simple-tiles",
+                type: "raster",
+                source: "raster-tiles",
+                minzoom: 0,
+                maxzoom: 22,
+              },
+            ],
+          };
+
+          const map = new maplibregl.Map({
+            container: "map-goes-here",
+            center: [-87.6298, 41.8781],
+            zoom: 9.5,
+            style,
           });
+          map.addControl(new maplibregl.NavigationControl(), "top-left");
 
-          // Fit map to Chicago neighborhoods on load
-          fitChicago(false);
+          const NO_DATA = "#d9d9d9";
+          const color = (t) => d3.interpolateBlues(0.1 + 0.9 * t); // Remap colors to distinguish the lightest colors from missing values
 
-          // Hover interaction -- outline neighborhood that is being hovered over
-          let hoverId = null;
-          map.on("mousemove", "nbhd-fill", (e) => {
-            map.getCanvas().style.cursor = "pointer";
-            const f = e.features[0];
-            if (hoverId !== null)
-              // Turn outline off for neighborhood previously in focus when moving to hover over another neighborhood
-              map.setFeatureState(
-                { source: "nbhds", id: hoverId },
-                { hover: false },
-              );
-            hoverId = f.id; // New hover ID based on current neighborhood being hovered over
-            map.setFeatureState(
-              // Outline neighborhood being hovered over
-              { source: "nbhds", id: hoverId },
-              { hover: true },
-            );
-            const c = f.properties.count;
-            el.info.textContent = `${f.properties[GEO_KEY]}: ${c == null || c === "null" ? "No data" : c + " incidents"}`;
-          });
-          map.on("mouseleave", "nbhd-fill", () => {
-            map.getCanvas().style.cursor = "";
-            if (hoverId !== null)
-              // Turn outline off for neighborhood previously in focus when moving off the neighborhoods
-              map.setFeatureState(
-                { source: "nbhds", id: hoverId },
-                { hover: false },
-              );
-            hoverId = null;
-            el.info.textContent = "Hover over a neighborhood";
-          });
+          let geo, rows;
+          const el = {
+            year: document.getElementById("year"),
+            yearLabel: document.getElementById("year-label"),
+            primary: document.getElementById("primary"),
+            secondary: document.getElementById("secondary"),
+            info: document.getElementById("info"),
+          };
 
-          el.year.addEventListener("input", update);
-          el.secondary.addEventListener("change", update);
-          el.primary.addEventListener("change", () => {
-            el.secondary.value = ""; // Reset secondary dropdown to "All"
-            updateSecondaryOptions();
-            update();
-          });
+          // Fill select dropdown with options
+          function fillSelect(select, values, selected, allLabel) {
+            select.innerHTML = "";
+            if (allLabel) select.add(new Option(allLabel, ""));
+            values.forEach((v) => select.add(new Option(v, v)));
+            select.value = values.includes(selected) ? selected : "";
+          }
 
-          // Autoplay function
-          const AUTOPLAY_INTERVAL = 300;
-          const playBtn = document.getElementById("autoplay");
-          const resetBtn = document.getElementById("reset-year");
-          resetBtn.textContent = `Reset year to ${DEFAULTS.year}`;
+          // Update secondary dropdown options based on the chosen primary type
+          function updateSecondaryOptions() {
+            const opts = [
+              ...new Set(
+                rows
+                  .filter((r) => r.primary_type === el.primary.value)
+                  .map((r) => r.secondary_type),
+              ),
+            ].sort();
+            fillSelect(el.secondary, opts, el.secondary.value, "All");
+          }
 
-          let timerId = null;
-
-          function stopAutoplay() {
-            if (timerId !== null) {
-              clearInterval(timerId);
-              timerId = null;
+          // Filter based on dropdown values and sum counts by neighborhood for the given year
+          function aggregate() {
+            const year = +el.year.value;
+            const p = el.primary.value;
+            const s = el.secondary.value;
+            const counts = new Map();
+            for (const r of rows) {
+              if (r.year !== year || r.primary_type !== p) continue;
+              if (s && r.secondary_type !== s) continue; // Filter only if a secondary type is selected
+              counts.set(r.nbhd_id, (counts.get(r.nbhd_id) || 0) + r.count); // Add count to neighborhood's running total
             }
-            playBtn.textContent = "Play";
+            return counts;
           }
 
-          function startAutoplay() {
-            playBtn.textContent = "Pause";
-            timerId = setInterval(() => {
-              const min = +el.year.min;
-              const max = +el.year.max;
-              const step = +el.year.step;
-              let next = +el.year.value + step;
-
-              if (next > max) next = min; // Autoplay loops back to the start once the max year is reached
-              el.year.value = next;
-              update(); // Update map
-            }, AUTOPLAY_INTERVAL);
+          // Obtain the highest count across all years and neighborhoods for the selected primary and secondary type
+          function maxAcrossYears() {
+            const p = el.primary.value;
+            const s = el.secondary.value;
+            const totals = new Map();
+            for (const r of rows) {
+              if (r.primary_type !== p) continue;
+              if (s && r.secondary_type !== s) continue;
+              const key = `${r.year}${r.nbhd_id}`;
+              totals.set(key, (totals.get(key) || 0) + r.count);
+            }
+            return d3.max(totals.values()) || 0;
           }
 
-          // Start or pause autoplay on click
-          playBtn.addEventListener("click", () => {
-            if (timerId === null) startAutoplay();
-            else stopAutoplay();
-          });
+          // Recompute highest count only if the primary and secondary type selections change
+          let currentKey = null;
+          let currentMax = 0;
 
-          // Pause autoplay (if started) and reset to default year
-          resetBtn.addEventListener("click", () => {
-            stopAutoplay();
-            el.year.value = DEFAULTS.year;
+          function getMaxCount() {
+            const key = `${el.primary.value}${el.secondary.value}`;
+            if (key !== currentKey) {
+              currentKey = key;
+              currentMax = maxAcrossYears();
+            }
+            return currentMax;
+          }
+
+          // Recolor map and legend after control changes
+          function update() {
+            el.yearLabel.textContent = el.year.value;
+            const counts = aggregate();
+            const max = getMaxCount(); // Get largest count across all years for the selected crime
+            const scale = d3.scaleSequential(color).domain([0, max || 1]); // Map counts onto color
+
+            // Neighborhoods without rows get NO_DATA color
+            geo.features.forEach((f) => {
+              const c = counts.get(f.properties[GEO_KEY]);
+              f.properties.count = c ?? null;
+              f.properties.fill = c == null ? NO_DATA : scale(c);
+            });
+            map.getSource("nbhds").setData(geo);
+
+            // Legend color gradient
+            const stops = d3
+              .range(0, 1.01, 0.1)
+              .map((t) => color(t))
+              .reverse();
+            document.getElementById("legend-bar").style.background =
+              `linear-gradient(${stops.join(",")})`;
+            document.getElementById("lg-max").textContent = max;
+            document.getElementById("lg-min").textContent = 0;
+          }
+
+          // Fit map to Chicago neighborhoods
+          function fitChicago(animate = true) {
+            if (!geo) return;
+            const bounds = new maplibregl.LngLatBounds();
+            geo.features.forEach((f) => {
+              const points = f.geometry.coordinates.flat(
+                f.geometry.type === "MultiPolygon" ? 2 : 1,
+              );
+              points.forEach((c) => bounds.extend(c));
+            });
+            map.fitBounds(bounds, { padding: 20, animate });
+          }
+
+          map.on("load", async () => {
+            [geo, rows] = await Promise.all([
+              d3.json(NBHD_GEOJSON),
+              d3.json(SUMMARY_JSON),
+            ]);
+
+            // Initialize controls from dataset
+            const years = [...new Set(rows.map((r) => r.year))].sort(
+              (a, b) => a - b,
+            );
+            el.year.min = years[0];
+            el.year.max = years[years.length - 1];
+            el.year.step = 1;
+            el.year.value = DEFAULTS.year; // Set year value to default
+
+            const primaries = [
+              ...new Set(rows.map((r) => r.primary_type)),
+            ].sort();
+            fillSelect(el.primary, primaries, DEFAULTS.primary);
+            if (!el.primary.value) el.primary.value = primaries[0];
+            updateSecondaryOptions();
+
+            map.addSource("nbhds", {
+              type: "geojson",
+              data: geo,
+              promoteId: GEO_KEY,
+            });
+            map.addLayer({
+              id: "nbhd-fill",
+              type: "fill",
+              source: "nbhds",
+              paint: { "fill-color": ["get", "fill"], "fill-opacity": 0.8 },
+            });
+            map.addLayer({
+              id: "nbhd-line",
+              type: "line",
+              source: "nbhds",
+              paint: {
+                "line-color": "#000",
+                "line-width": [
+                  "case",
+                  ["boolean", ["feature-state", "hover"], false], // Thicker outline when hovering over a neighborhood
+                  2,
+                  0.5,
+                ],
+              },
+            });
+
+            // Fit map to Chicago neighborhoods on load
+            fitChicago(false);
+
+            // Hover interaction -- outline neighborhood that is being hovered over
+            let hoverId = null;
+            map.on("mousemove", "nbhd-fill", (e) => {
+              map.getCanvas().style.cursor = "pointer";
+              const f = e.features[0];
+              if (hoverId !== null)
+                // Turn outline off for neighborhood previously in focus when moving to hover over another neighborhood
+                map.setFeatureState(
+                  { source: "nbhds", id: hoverId },
+                  { hover: false },
+                );
+              hoverId = f.id; // New hover ID based on current neighborhood being hovered over
+              map.setFeatureState(
+                // Outline neighborhood being hovered over
+                { source: "nbhds", id: hoverId },
+                { hover: true },
+              );
+              const c = f.properties.count;
+              el.info.textContent = `${f.properties[GEO_KEY]}: ${c == null || c === "null" ? "No data" : c + " incidents"}`;
+            });
+            map.on("mouseleave", "nbhd-fill", () => {
+              map.getCanvas().style.cursor = "";
+              if (hoverId !== null)
+                // Turn outline off for neighborhood previously in focus when moving off the neighborhoods
+                map.setFeatureState(
+                  { source: "nbhds", id: hoverId },
+                  { hover: false },
+                );
+              hoverId = null;
+              el.info.textContent = "Hover over a neighborhood";
+            });
+
+            el.year.addEventListener("input", update);
+            el.secondary.addEventListener("change", update);
+            el.primary.addEventListener("change", () => {
+              el.secondary.value = ""; // Reset secondary dropdown to "All"
+              updateSecondaryOptions();
+              update();
+            });
+
+            // Autoplay function
+            const AUTOPLAY_INTERVAL = 300;
+            const playBtn = document.getElementById("autoplay");
+            const resetBtn = document.getElementById("reset-year");
+            resetBtn.textContent = `Reset year to ${DEFAULTS.year}`;
+
+            let timerId = null;
+
+            function stopAutoplay() {
+              if (timerId !== null) {
+                clearInterval(timerId);
+                timerId = null;
+              }
+              playBtn.textContent = "Play";
+            }
+
+            function startAutoplay() {
+              playBtn.textContent = "Pause";
+              timerId = setInterval(() => {
+                const min = +el.year.min;
+                const max = +el.year.max;
+                const step = +el.year.step;
+                let next = +el.year.value + step;
+
+                if (next > max) next = min; // Autoplay loops back to the start once the max year is reached
+                el.year.value = next;
+                update(); // Update map
+              }, AUTOPLAY_INTERVAL);
+            }
+
+            // Start or pause autoplay on click
+            playBtn.addEventListener("click", () => {
+              if (timerId === null) startAutoplay();
+              else stopAutoplay();
+            });
+
+            // Pause autoplay (if started) and reset to default year
+            resetBtn.addEventListener("click", () => {
+              stopAutoplay();
+              el.year.value = DEFAULTS.year;
+              update();
+            });
+
+            // Pause autoplay if user uses the slider
+            el.year.addEventListener("pointerdown", stopAutoplay);
+
             update();
           });
 
-          // Pause autoplay if user uses the slider
-          el.year.addEventListener("pointerdown", stopAutoplay);
-
-          update();
-        });
-
-        // Fit map to Chicago neighborhoods using the "Reset map zoom" button
-        document
-          .getElementById("zoom-fit")
-          .addEventListener("click", () => fitChicago());
-      </script>
-    </section>
+          // Fit map to Chicago neighborhoods using the "Reset map zoom" button
+          document
+            .getElementById("zoom-fit")
+            .addEventListener("click", () => fitChicago());
+        </script>
+      </section>
     </main>
 
     <footer>
-    <section>
-      <h2>Sources</h2>
-      <ol>
-        <li>
-          <a
-            href="https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2/about_data"
-            >Chicago Crimes Dataset 2001 to Present</a
-          >
-        </li>
-        <li>
-          <a
-            href="https://data.cityofchicago.org/Public-Safety/Chicago-Police-Department-Illinois-Uniform-Crime-R/c7ck-438e/about_data"
-            >Chicago Police Department Illinois Uniform Crime Reporting (IUCR)
-            Codes</a
-          >
-        </li>
-        <li>
-          <a
-            href="https://data.cityofchicago.org/Facilities-Geographic-Boundaries/Boundaries-Neighborhoods/bbvz-uum9"
-            >Chicago Neighborhoods Boundaries</a
-          >
-        </li>
-        <li>
-          <a href="https://www.chicagopolice.org/clearmap-application/"></a>
-        </li>
-      </ol>
-    </section>
+      <section id="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li>
+            <a
+              href="https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2/about_data"
+              >Chicago Crimes Dataset 2001 to Present</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://data.cityofchicago.org/Public-Safety/Chicago-Police-Department-Illinois-Uniform-Crime-R/c7ck-438e/about_data"
+              >Chicago Police Department Illinois Uniform Crime Reporting (IUCR)
+              Codes</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://data.cityofchicago.org/Facilities-Geographic-Boundaries/Boundaries-Neighborhoods/bbvz-uum9"
+              >Chicago Neighborhoods Boundaries</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.chicagopolice.org/statistics-data/data-requests/"
+              >Chicago Crime Categories</a
+            >
+          </li>
+          <li>
+            <a href="https://www.chicagopolice.org/clearmap-application/"
+              >CLEARmap Application</a
+            >
+          </li>
+        </ol>
+      </section>
     </footer>
   </body>
 </html>
