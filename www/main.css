@@ -70,7 +70,7 @@ p {
 }
 .footnote {
   font-family: Gadugi, sans-serif;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .scrolly {
@@ -120,27 +120,27 @@ p {
 
 .x-axis,
 .y-axis {
-  font-size: 13px;
+  font-size: 14px;
 }
 .axis-title {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
   text-anchor: middle;
 }
 .chart-title {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: bold;
 }
 .hover-text {
-  font-size: 13px;
+  font-size: 14px;
   text-anchor: end;
 }
 .legend-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
 }
 .legend-item {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .chart2-btn {
@@ -262,3 +262,14 @@ p {
   flex-direction: column;
   justify-content: center;
 }
+
+/* Stack vertically on mobile */
+/* @media (max-width: 768px) {
+  .page-title {
+    flex-direction: column;
+    height: auto;
+  }
+  .page-title-image {
+    height: 50vh;
+  }
+} */
