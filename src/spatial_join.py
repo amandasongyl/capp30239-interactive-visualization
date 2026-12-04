@@ -5,24 +5,11 @@ import pandas as pd
 import shapefile
 from shapely.geometry import Point, Polygon, box
 
-# Functions below have been adapted from CAPP122 Winter 2026 PA4 and CAPP122 project
-# (Project All Access Livable Housing), with modifications to customize to this dataset.
-
-# from datatypes import (
-#     CLEAN_INSPECTIONS,
-#     JOINED_INSPECTIONS_CDS,
-#     JOINED_INSPECTIONS_TRACTS,
-#     MERGED_NYC_TRACTS_SHP,
-#     NYC_CD_SHP,
-# )
-
-CLEAN_CRIMES = Path(__file__).parent.parent / "clean-data/clean_chicago_crimes_data.csv"
-CHICAGO_NBHD_SHP = (
-    Path(__file__).parent.parent
-    / "clean-data/chicago_neighborhoods/chicago_neighborhoods.shp"
-)
-JOINED_CRIMES_NBHD = (
-    Path(__file__).parent.parent / "clean-data/joined_crimes_nbhd.csv"
+# Functions below have been adapted from CAPP122 Winter 2026 PA4, with modifications to customize to this dataset.
+from datatypes import (
+    CHICAGO_NBHD_SHP,
+    CLEAN_CRIMES,
+    JOINED_CRIMES_NBHD,
 )
 
 
