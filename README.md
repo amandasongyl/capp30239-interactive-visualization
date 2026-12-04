@@ -13,6 +13,14 @@ Through this project, I seek to provide a better understanding of how long-term 
 
 You may access the live page via the following link: (add clickable link to screenshot?)
 
+## Instructions to Obtain Data Files
+*[Optional -- these files should already be included in the repository]* 
+
+To regenerate the clean data files, run the following commands in order from the root directory:
+1. Process raw data files: `uv run python src/process_data.py`
+2. Perform spatial join: `uv run python src/spatial_join.py`
+3. Generate summary data files: `uv run python src/summarize_data.py`
+
 ## Data Sources
 
 ### Data Source 1: City of Chicago Crimes Dataset 
