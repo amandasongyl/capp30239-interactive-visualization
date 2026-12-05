@@ -162,6 +162,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-left: 65px;
   margin-bottom: 10px;
 }
 
