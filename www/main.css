@@ -257,20 +257,9 @@ p {
 }
 
 #sources {
-  margin: 0; /* Remove default bottom spacing for section tags */
+  margin: 0; /* Remove default bottom spacing from section tags */
   height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
-
-/* Stack vertically on mobile */
-/* @media (max-width: 768px) {
-  .page-title {
-    flex-direction: column;
-    height: auto;
-  }
-  .page-title-image {
-    height: 50vh;
-  }
-} */

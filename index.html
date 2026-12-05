@@ -129,7 +129,7 @@
           const data = await d3.csv(
             "clean-data/crimes_summary/summary_classifications.csv",
           );
-          const margin = { top: 50, bottom: 50, left: 60, right: 90 };
+          const margin = { top: 50, bottom: 50, left: 65, right: 90 };
           const width = 800 - margin.left - margin.right;
           const height = 400 - margin.top - margin.bottom;
 
@@ -236,7 +236,7 @@
             .attr("transform", "rotate(-90)")
             .attr("x", -height / 2)
             .attr("y", -50)
-            .text("Count of crime incidents");
+            .text("Count");
 
           // Chart title -- store chart title so text can be changed based on chart
           const chartTitle = svg
@@ -688,7 +688,7 @@
             }
 
             // Dimensions
-            const margin = { top: 75, bottom: 50, left: 60, right: 20 };
+            const margin = { top: 75, bottom: 50, left: 65, right: 20 };
             const width = 800 - margin.left - margin.right;
             const height = 400 - margin.top - margin.bottom;
 
@@ -750,7 +750,7 @@
               .attr("transform", "rotate(-90)")
               .attr("x", -height / 2)
               .attr("y", -50)
-              .text("Count of crime incidents");
+              .text(isShare ? "Share" : "Count");
 
             // Chart title
             svg
@@ -919,7 +919,8 @@
       <section id="interactive-map">
         <div class="narrative">
           <h2>
-            How have crime counts been distributed across neighborhoods in Chicago?
+            How have crime counts been distributed across neighborhoods in
+            Chicago?
           </h2>
           <p>
             While crime counts provide an overview of how crime has evolved over
@@ -930,14 +931,16 @@
           </p>
           <p>
             Use the filters on the map to explore how crime incidents have been
-            distributed across Chicago, and how these patterns have varied by crime
-            type and year.
+            distributed across Chicago, and how these patterns have varied by
+            crime type and year.
           </p>
         </div>
 
         <div id="controls">
           <label>
-            <span><strong>Year:</strong> <span id="year-label">2025</span></span>
+            <span
+              ><strong>Year:</strong> <span id="year-label">2025</span></span
+            >
             <input type="range" id="year" />
           </label>
           <button id="autoplay" type="button">Play</button>
@@ -1081,10 +1084,10 @@
           // Map color schemes
           const NO_INCIDENT = "#c6c6c6";
           const colorSchemes = {
-            "Violent": d3.interpolateReds,
-            "Property": d3.interpolatePurples,
-            "Other": d3.interpolateBlues,
-          }
+            Violent: d3.interpolateReds,
+            Property: d3.interpolatePurples,
+            Other: d3.interpolateBlues,
+          };
 
           // Recolor map and legend after control changes
           function update() {
@@ -1109,7 +1112,8 @@
               .reverse();
             document.getElementById("legend-bar").style.background =
               `linear-gradient(${stops.join(",")})`;
-            document.getElementById("legend-max").textContent = d3.format(",")(max);
+            document.getElementById("legend-max").textContent =
+              d3.format(",")(max);
             document.getElementById("legend-min").textContent = 0;
           }
 
@@ -1141,9 +1145,9 @@
             el.year.step = 1;
             el.year.value = DEFAULTS.year; // Set year value to default
 
-            const crimeCategories = [
-              ...new Set(rows.map((r) => r.category)),
-            ].sort().reverse();
+            const crimeCategories = [...new Set(rows.map((r) => r.category))]
+              .sort()
+              .reverse();
             fillSelect(el.crimeCat, crimeCategories, DEFAULTS.crimeCat);
             if (!el.crimeCat.value) el.crimeCat.value = crimeCategories[0];
             updateFbiOptions();
