@@ -19,6 +19,7 @@ def process_crime_data():
         (2) Excluding 2026 from analysis (not a full year)
         (3) Removing unused columns
         (4) Mapping crimes to relevant crime category and FBI code description
+        (5) Creating new column that combines FBI code and description
     """
     df = pd.read_csv(RAW_CRIMES)
 
@@ -45,9 +46,12 @@ def process_crime_data():
     # Arrest = True when downloading dataset)
     df = df.drop(columns=["arrest", "date"])
 
-    # Map crime to crime category (Violent, Property, Others) and to FBI code description
+    # Map crime to crime category (Violent, Property, Other) and to FBI code description
     df["category"] = df["fbi_code"].map(CRIME_CAT_MAPPING).fillna("Other")
     df["fbi_code_desc"] = df["fbi_code"].map(FBI_CODE_MAPPING).fillna("NA")
+
+    # Create combined column with fbi_code and fbi_code_desc
+    df["fbi_code_combined"] = df["fbi_code"] + " - " + df["fbi_code_desc"]
 
     return df
 

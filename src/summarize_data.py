@@ -36,7 +36,7 @@ if __name__ == "__main__":
     summarize_classifications(["year", "category"], "csv", CLASSIFICATIONS_SUMMARY)
     summarize_classifications(["year", "category", "fbi_code"], "csv", FBI_CODE_SUMMARY)
     summarize_classifications(
-        ["year", "primary_type", "secondary_type", "nbhd_id"],
+        ["year", "category", "fbi_code_combined", "nbhd_id"],
         "json",
         CHOROPLETH_SUMMARY,
     )
