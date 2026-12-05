@@ -6,7 +6,7 @@ main {
   padding: 4rem 2rem;
 }
 footer {
-  padding: 5rem 2rem 0rem 2rem;
+  padding: 0 2rem;
 }
 section {
   margin: 0 0 3rem;
@@ -249,7 +249,7 @@ p {
   height: 14px;
   float: left;
   margin-right: 6px;
-  background: #d9d9d9;
+  background: #c6c6c6;
   border: 1px solid #b3b3b3;
 }
 #legend-no-data-label {
@@ -257,6 +257,7 @@ p {
 }
 
 #sources {
+  margin: 0; /* Remove default bottom spacing for section tags */
   height: 100vh;
   display: flex;
   flex-direction: column;
